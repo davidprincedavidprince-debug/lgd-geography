@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGD Geography Picker</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#1b2a35}
+  main{max-width:520px;margin:0 auto;padding:16px}
+  h1{font-size:20px;margin:8px 0 14px}
+  .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 4px}
+  select{width:100%;padding:11px;font-size:16px;border:1px solid #b9c4cc;border-radius:8px;background:#fff}
+  select:disabled{background:#eceff1;color:#8a97a0}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;padding:11px;font-size:16px;border:1px solid #1d6fa5;background:#fff;color:#1d6fa5;border-radius:8px}
+  .seg button.on{background:#1d6fa5;color:#fff}
+  .opt{font-size:13px;margin-top:10px}
+  #out{margin-top:16px;font-size:14px;line-height:1.6;word-break:break-word}
+  #out b{display:inline-block;min-width:92px}
+  .err{color:#b00020;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>LGD Geography Picker</h1>
+  <div class="card">
+    <div class="seg">
+      <button id="bRural" class="on" type="button">Rural</button>
+      <button id="bUrban" type="button">Urban</button>
+    </div>
+    <label id="l1" for="s1">State / UT</label><select id="s1"></select>
+    <label id="l2" for="s2">District</label><select id="s2" disabled></select>
+    <label id="l3" for="s3">Sub-district</label><select id="s3" disabled></select>
+    <label id="l4" for="s4">Village</label><select id="s4" disabled></select>
+    <div class="opt" id="hideBox"><label style="display:inline;font-weight:400"><input type="checkbox" id="hideUninh" checked> Hide uninhabited villages</label></div>
+    <div class="err" id="err"></div>
+    <div id="out"></div>
+  </div>
+</main>
+<script>
+const BASE = 'data/';              // relative to this page
+let mode = 'rural';
+const el = id => document.getElementById(id);
+const sel = [el('s1'), el('s2'), el('s3'), el('s4')];
+const lab = [el('l1'), el('l2'), el('l3'), el('l4')];
+const cache = {};
+
+async function load(path){
+  if (cache[path]) return cache[path];
+  const r = await fetch(BASE + path);
+  if (!r.ok) throw new Error(path + ' (' + r.status + ')');
+  return (cache[path] = await r.json());
+}
+function fill(s, list, ph){
+  s.innerHTML = '';
+  const o = new Option(ph, ''); s.add(o);
+  list.forEach(x => {
+    const text = x.no ? 'Ward ' + x.no + ' – ' + x.n : x.n;
+    const op = new Option(text, x.c); op.dataset.n = x.n; op.dataset.no = x.no || '';
+    s.add(op);
+  });
+  s.disabled = list.length === 0;
+}
+function reset(from){
+  for (let i = from; i < 4; i++){ fill(sel[i], [], '— select —'); sel[i].disabled = true; }
+  show();
+}
+function labels(){
+  const t = mode === 'rural'
+    ? ['State / UT','District','Sub-district','Village']
+    : ['State / UT','District','Urban local body (ULB)','Ward'];
+  t.forEach((x,i) => lab[i].textContent = x);
+  el('hideBox').style.display = mode === 'rural' ? '' : 'none';
+}
+function path(level){
+  const [st, d, m] = [sel[0].value, sel[1].value, sel[2].value];
+  if (level === 1) return st + '/' + mode + '/districts.json';
+  if (level === 2) return st + '/' + mode + '/' + d + '/' + (mode === 'rural' ? 'subdistricts.json' : 'ulbs.json');
+  if (level === 3) return st + '/' + mode + '/' + d + '/' + m + '/' + (mode === 'rural' ? 'villages.json' : 'wards.json');
+}
+async function next(level){           // level = index of the select that changed
+  el('err').textContent = '';
+  reset(level + 1);
+  if (!sel[level].value) return;
+  try {
+    let list = await load(path(level + 1));
+    if (mode === 'rural' && level === 2 && el('hideUninh').checked) list = list.filter(v => !v.s);
+    fill(sel[level + 1], list, '— select —');
+    if (!list.length) el('err').textContent = 'No entries found for this selection.';
+  } catch(e){
+    el('err').textContent = 'Could not load: ' + e.message;
+  }
+}
+function show(){
+  const names = [], parts = [];
+  const nm = ['State','District', mode === 'rural' ? 'Sub-district' : 'ULB', mode === 'rural' ? 'Village' : 'Ward'];
+  sel.forEach((s,i) => {
+    if (s.value){
+      const o = s.selectedOptions[0];
+      parts.push('<b>' + nm[i] + ':</b> ' + o.textContent + ' <small>(code ' + s.value + ')</small>');
+    }
+  });
+  el('out').innerHTML = parts.join('<br>');
+}
+async function start(){
+  labels(); reset(0);
+  try { fill(sel[0], await load('states.json'), '— select —'); }
+  catch(e){ el('err').textContent = 'Could not load states.json: ' + e.message; }
+}
+[0,1,2].forEach(i => sel[i].addEventListener('change', () => next(i)));
+sel[3].addEventListener('change', show);
+el('hideUninh').addEventListener('change', () => { if (sel[2].value) next(2); });
+function setMode(m){
+  mode = m;
+  el('bRural').classList.toggle('on', m === 'rural');
+  el('bUrban').classList.toggle('on', m === 'urban');
+  start();
+}
+el('bRural').onclick = () => setMode('rural');
+el('bUrban').onclick = () => setMode('urban');
+start();
+</script>
+</body>
+</html>

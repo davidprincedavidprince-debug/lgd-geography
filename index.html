@@ -168,7 +168,7 @@ function childFile(j, p){
 function mkItem(p, e){
   const label = e.no ? 'Ward ' + e.no + ' – ' + e.n : e.n;
   const path = [...(p ? p.path : []), e.c];
-  return {key: path.join('/'), c: e.c, label, s: e.s || '', path,
+  return {key: path.join('/'), c: e.c, label, s: e.s || '', t: e.t || '', w: e.w === 0, path,
           labels: [...(p ? p.labels : []), label], ctx: p ? p.labels.join(' › ') : ''};
 }
 async function buildItems(j){
@@ -218,7 +218,7 @@ function renderLevel(j){                       // button, chips, panel visibilit
   let txt;
   if (off) txt = 'Select ' + M[j-1][2] + ' first';
   else if (S.loading) txt = 'Loading…';
-  else if (!S.items.length) txt = 'No entries';
+  else if (!S.items.length) txt = (j === 3 && noWardUlbs().length) ? 'No wards in LGD for the chosen ULB' : 'No entries';
   else txt = S.sel.size ? 'Change selection' : 'Choose ' + M[j][1];
   btn.querySelector('.txt').textContent = txt;
   const b = btn.querySelector('.badge');
@@ -241,7 +241,9 @@ function renderList(j){
   let h = part.map(it =>
     `<label class="it"><input type="checkbox" data-key="${esc(it.key)}"${S.sel.has(it.key) ? ' checked' : ''}>` +
     `<span class="t">${esc(it.label)}${it.s ? ' <em>(' + esc(it.s) + ')</em>' : ''}` +
-    `<small>${esc([it.ctx, it.c].filter(Boolean).join(' · '))}</small></span></label>`).join('');
+    `<small>${esc([it.ctx, it.t, it.c].filter(Boolean).join(' · '))}</small>` +
+    (it.w ? '<small style="color:#9a6a00">No wards in LGD – submitted as the ULB itself</small>' : '') +
+    `</span></label>`).join('');
   if (!S.vis.length) h = '<div class="note">Nothing matches.</div>';
   else if (S.vis.length > S.shown)
     h += `<div class="note">Showing ${S.shown} of ${S.vis.length}. Type to search, or <button type="button" data-act="more" data-j="${j}">show more</button></div>`;
@@ -250,6 +252,9 @@ function renderList(j){
 }
 function renderAll(){ for (let j = 0; j < 4; j++) renderLevel(j); if (openIdx >= 0) renderList(openIdx); updateSummary(); }
 
+function noWardUlbs(){                         // selected ULBs that LGD lists with no wards
+  return mode === 'urban' ? [...L[2].sel.values()].filter(it => it.w) : [];
+}
 function updateSummary(){
   const M = META(), parts = [];
   for (let j = 0; j < 4; j++){
@@ -257,7 +262,9 @@ function updateSummary(){
     if (n) parts.push('<b>' + n + '</b> ' + (n === 1 ? M[j][2] : M[j][1]));
   }
   el('sum').innerHTML = parts.length ? 'Selected: ' + parts.join(' · ') : 'Nothing selected yet.';
-  const n = L[3].sel.size;
+  const nw = noWardUlbs().length;
+  if (nw) el('sum').innerHTML += '<br><span style="color:#9a6a00">' + nw + ' ULB' + (nw > 1 ? 's' : '') + ' without wards in LGD will be submitted as the ULB itself.</span>';
+  const n = L[3].sel.size + nw;
   el('bSubmit').disabled = n === 0;
   el('bSubmit').textContent = n ? 'Submit (' + n + ')' : 'Submit';
   el('hideBox').style.display = mode === 'rural' ? '' : 'none';
@@ -300,7 +307,7 @@ function renderTable(){
   const tb = document.querySelector('#tbl tbody');
   tb.innerHTML = rows.slice(0, tableLimit).map((r, i) =>
     `<tr><td>${i + 1}</td><td><span class="tag ${r.mode}">${r.mode === 'rural' ? 'Rural' : 'Urban'}</span></td>` +
-    r.labels.map((n, k) => `<td>${esc(n)} <small>(${esc(r.codes[k])})</small></td>`).join('') +
+    r.labels.map((n, k) => `<td>${esc(n)}${r.codes[k] ? ' <small>(' + esc(r.codes[k]) + ')</small>' : ''}</td>`).join('') +
     `<td><button class="x" type="button" aria-label="Remove row" data-key="${esc(r.key)}">✕</button></td></tr>`).join('');
   el('count').textContent = '(' + rows.length + ')';
   el('empty').style.display = rows.length ? 'none' : '';
@@ -316,13 +323,13 @@ function toast(t, ok){
   clearTimeout(toastT); toastT = setTimeout(() => { m.textContent = ''; }, 6000);
 }
 function submit(){
-  const picked = [...L[3].sel.values()];
+  const picked = [...L[3].sel.values()].map(it => ({key: mode + '|' + it.key, labels: it.labels, codes: it.path}));
+  noWardUlbs().forEach(it => picked.push({key: mode + '|' + it.key + '|noward', labels: [...it.labels, '— (no wards in LGD)'], codes: [...it.path, '']}));
   if (!picked.length){ toast('Select at least one ' + META()[3][2] + ' first.', false); return; }
   let added = 0, dup = 0;
-  picked.forEach(it => {
-    const key = mode + '|' + it.key;
-    if (seen.has(key)){ dup++; return; }
-    seen.add(key); rows.push({key, mode, labels: it.labels, codes: it.path}); added++;
+  picked.forEach(r => {
+    if (seen.has(r.key)){ dup++; return; }
+    seen.add(r.key); rows.push({key: r.key, mode, labels: r.labels, codes: r.codes}); added++;
   });
   renderTable();
   toast(added ? 'Added ' + added + ' to the table' + (dup ? ' (' + dup + ' already there)' : '') + '.'

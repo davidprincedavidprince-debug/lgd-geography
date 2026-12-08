@@ -5,124 +5,393 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LGD Geography Picker</title>
 <style>
-  body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#1b2a35}
-  main{max-width:520px;margin:0 auto;padding:16px}
-  h1{font-size:20px;margin:8px 0 14px}
-  .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  label{display:block;font-size:13px;font-weight:600;margin:14px 0 4px}
-  select{width:100%;padding:11px;font-size:16px;border:1px solid #b9c4cc;border-radius:8px;background:#fff}
-  select:disabled{background:#eceff1;color:#8a97a0}
-  .seg{display:flex;gap:8px}
-  .seg button{flex:1;padding:11px;font-size:16px;border:1px solid #1d6fa5;background:#fff;color:#1d6fa5;border-radius:8px}
-  .seg button.on{background:#1d6fa5;color:#fff}
-  .opt{font-size:13px;margin-top:10px}
-  #out{margin-top:16px;font-size:14px;line-height:1.6;word-break:break-word}
-  #out b{display:inline-block;min-width:92px}
-  .err{color:#b00020;font-size:13px;margin-top:8px}
-  .wm{position:fixed;right:10px;bottom:8px;font-size:11px;opacity:.55;color:#1b2a35;text-decoration:none;z-index:10}
-  .wm:hover{opacity:.9}
+  :root{--bg:#f2f5f8;--card:#fff;--ink:#16232e;--mute:#667784;--line:#e1e7ec;--brand:#1b6ca8;--brand2:#0e8a7d;
+        --chip:#e4f0f8;--hover:#f0f6fa;--ok:#1b7a3a;--bad:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+  header{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:22px 16px 62px}
+  header .in{max-width:760px;margin:0 auto}
+  header h1{margin:0;font-size:21px;letter-spacing:.2px}
+  header p{margin:5px 0 0;font-size:13px;opacity:.92}
+  main{max-width:760px;margin:-44px auto 0;padding:0 12px 64px}
+  .card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 2px 12px rgba(20,40,60,.10);margin-bottom:14px}
+  h2{font-size:16px;margin:0}
+
+  /* Rural / Urban switch */
+  .seg{display:flex;background:#e8eef3;border-radius:11px;padding:4px;gap:4px}
+  .seg button{flex:1;border:0;background:transparent;padding:10px;font-size:15px;font-weight:600;color:var(--mute);border-radius:8px;transition:.15s}
+  .seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+
+  /* Steps */
+  .step{display:grid;grid-template-columns:28px 1fr;gap:10px;margin-top:16px}
+  .num{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+  .step.off .num{background:#b9c5ce}
+  .lbl{font-size:13px;font-weight:700;margin-bottom:5px}
+  .pk-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid #c5d0d8;border-radius:10px;background:#fff;font-size:15px;color:var(--ink);text-align:left}
+  .pk-btn:disabled{background:#f0f3f5;color:#98a6b1;border-style:dashed}
+  .pk-btn .badge{background:var(--brand);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;margin-left:8px;display:none}
+  .pk-btn .badge.on{display:inline-block}
+  .pk-btn .caret{transition:transform .15s;color:var(--mute)}
+  .pk-btn[aria-expanded=true]{border-color:var(--brand);box-shadow:0 0 0 3px rgba(27,108,168,.15)}
+  .pk-btn[aria-expanded=true] .caret{transform:rotate(180deg)}
+  .panel{border:1px solid var(--line);border-radius:10px;margin-top:6px;background:#fff;overflow:hidden}
+  .panel[hidden]{display:none}
+  .ptop{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:#fafcfd}
+  .ptop input[type=search]{flex:1 1 150px;min-width:0;padding:9px 10px;border:1px solid #c5d0d8;border-radius:8px;font-size:15px}
+  .mini{padding:8px 10px;border:1px solid var(--brand);color:var(--brand);background:#fff;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap}
+  .mini.ghost{border-color:#c5d0d8;color:var(--mute)}
+  .list{max-height:270px;overflow:auto}
+  .it{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+  .it:hover{background:var(--hover)}
+  .it input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--brand)}
+  .it .t{font-size:14px;line-height:1.3}
+  .it small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+  .it em{font-style:normal;color:#9a6a00;font-size:12px}
+  .note{padding:9px 12px;font-size:12px;color:var(--mute)}
+  .note button{border:0;background:none;color:var(--brand);font-weight:700;font-size:12px;padding:0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{background:var(--chip);color:var(--brand);border-radius:999px;padding:4px 4px 4px 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:2px;max-width:100%}
+  .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+  .chip button{border:0;background:none;color:inherit;font-size:15px;line-height:1;padding:2px 6px}
+  .chip.more{padding:4px 10px;background:#eef1f4;color:var(--mute)}
+  .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-top:8px}
+
+  /* Actions */
+  .sum{margin-top:18px;padding:10px 12px;background:#f4f8fb;border-radius:10px;font-size:13px;color:var(--mute);min-height:38px}
+  .sum b{color:var(--ink)}
+  .btns{display:flex;gap:8px;margin-top:12px}
+  .btns button{flex:1;padding:13px;font-size:16px;font-weight:700;border-radius:10px;border:1px solid var(--brand);background:#fff;color:var(--brand)}
+  .btns button.primary{background:var(--brand);color:#fff}
+  .btns button:disabled{opacity:.45}
+  .msg{font-size:13px;margin-top:10px;min-height:18px;font-weight:600}
+  .msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+
+  /* Table */
+  .thead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+  th,td{padding:9px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#f0f4f7;white-space:nowrap;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--mute);position:sticky;top:0}
+  tbody tr:nth-child(even){background:#fafcfd}
+  tbody tr:last-child td{border-bottom:0}
+  td small{color:var(--mute)}
+  .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .tag.rural{background:#e3f4e8;color:#1b6a35}.tag.urban{background:#e6ecfa;color:#2b4bb0}
+  .x{border:0;background:none;color:#a33;font-size:15px;padding:2px 6px}
+  .empty{font-size:13px;color:var(--mute);padding:14px 4px;text-align:center}
+  .tmore{display:block;margin:10px auto 0;padding:9px 14px}
+  .tmore[hidden]{display:none}
+  .swipe{display:none;font-size:12px;color:var(--mute);margin:0 0 8px}
+  @media (max-width:640px){.swipe.on{display:block}}
+  .wm{position:fixed;right:10px;bottom:8px;font-size:11px;opacity:.55;color:#1b2a35;text-decoration:none;z-index:10;background:rgba(255,255,255,.6);padding:1px 4px;border-radius:4px}
+  .wm:hover{opacity:.95}
 </style>
 </head>
 <body>
-<main>
+<header><div class="in">
   <h1>LGD Geography Picker</h1>
+  <p>Choose one or many locations at every level, then submit them to the table.</p>
+</div></header>
+
+<main>
   <div class="card">
-    <div class="seg">
+    <div class="seg" role="tablist">
       <button id="bRural" class="on" type="button">Rural</button>
       <button id="bUrban" type="button">Urban</button>
     </div>
-    <label id="l1" for="s1">State / UT</label><select id="s1"></select>
-    <label id="l2" for="s2">District</label><select id="s2" disabled></select>
-    <label id="l3" for="s3">Sub-district</label><select id="s3" disabled></select>
-    <label id="l4" for="s4">Village</label><select id="s4" disabled></select>
-    <div class="opt" id="hideBox"><label style="display:inline;font-weight:400"><input type="checkbox" id="hideUninh" checked> Hide uninhabited villages</label></div>
-    <div class="err" id="err"></div>
-    <div id="out"></div>
+    <div id="steps"></div>
+    <label class="chk" id="hideBox"><input type="checkbox" id="hideUninh" checked> Hide uninhabited villages</label>
+    <div class="sum" id="sum">Nothing selected yet.</div>
+    <div class="btns">
+      <button id="bSubmit" class="primary" type="button" disabled>Submit</button>
+      <button id="bClear" type="button">Clear form</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+
+  <div class="card">
+    <div class="thead">
+      <h2>Submitted locations <span id="count" style="color:var(--mute);font-weight:500">(0)</span></h2>
+      <button id="bClearTbl" class="mini ghost" type="button">Clear table</button>
+    </div>
+    <p class="swipe" id="swipe">Swipe sideways to see all columns →</p>
+    <div class="tw" id="tw">
+      <table id="tbl">
+        <thead><tr><th>#</th><th>Sector</th><th>State / UT</th><th>District</th><th>Sub-district / ULB</th><th>Village / Ward</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty">No locations submitted yet.</div>
+    <button id="tmore" class="mini tmore" type="button" hidden></button>
   </div>
 </main>
-<a class="wm" href="https://github.com/davidprincedavidprince-debug/lgd-geography" target="_blank" rel="noopener">Prince David GitHub repo</a>
-<script>
-const BASE = 'data/';              // relative to this page
-let mode = 'rural';
-const el = id => document.getElementById(id);
-const sel = [el('s1'), el('s2'), el('s3'), el('s4')];
-const lab = [el('l1'), el('l2'), el('l3'), el('l4')];
-const cache = {};
 
-async function load(path){
-  if (cache[path]) return cache[path];
-  const r = await fetch(BASE + path);
-  if (!r.ok) throw new Error(path + ' (' + r.status + ')');
-  return (cache[path] = await r.json());
+<a class="wm" href="https://github.com/davidprincedavidprince-debug/lgd-geography" target="_blank" rel="noopener">Prince David GitHub repo</a>
+
+<script>
+const BASE = 'data/';                    // relative to this page
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let mode = 'rural';
+const META = () => mode === 'rural'
+  ? [['State / UT','states','state'],['District','districts','district'],['Sub-district','sub-districts','sub-district'],['Village','villages','village']]
+  : [['State / UT','states','state'],['District','districts','district'],['Urban local body (ULB)','ULBs','ULB'],['Ward','wards','ward']];
+
+/* one object per dropdown level */
+const L = [0,1,2,3].map(() => ({items:[], sel:new Map(), q:'', shown:200, loading:false, vis:[]}));
+let openIdx = -1, gen = 0, timer = null, pendingK = 9, tableLimit = 200, toastT = null;
+const rows = [], seen = new Set();
+
+/* ---------- data loading ---------- */
+const cache = {}, inflight = {};
+function load(path){
+  if (cache[path]) return Promise.resolve(cache[path]);
+  if (inflight[path]) return inflight[path];
+  return inflight[path] = fetch(BASE + path)
+    .then(r => { if (!r.ok) throw new Error(path + ' (' + r.status + ')'); return r.json(); })
+    .then(j => (cache[path] = j))
+    .finally(() => delete inflight[path]);
 }
-function fill(s, list, ph){
-  s.innerHTML = '';
-  const o = new Option(ph, ''); s.add(o);
-  list.forEach(x => {
-    const text = x.no ? 'Ward ' + x.no + ' – ' + x.n : x.n;
-    const op = new Option(text, x.c); op.dataset.n = x.n; op.dataset.no = x.no || '';
-    s.add(op);
+async function pool(arr, n, fn){
+  let i = 0;
+  await Promise.all(Array.from({length: Math.min(n, arr.length)}, async () => {
+    while (i < arr.length){ const k = i++; await fn(arr[k], k); }
+  }));
+}
+function childFile(j, p){
+  const [s, d, m] = p.path;
+  if (j === 1) return s + '/' + mode + '/districts.json';
+  if (j === 2) return s + '/' + mode + '/' + d + '/' + (mode === 'rural' ? 'subdistricts' : 'ulbs') + '.json';
+  return s + '/' + mode + '/' + d + '/' + m + '/' + (mode === 'rural' ? 'villages' : 'wards') + '.json';
+}
+function mkItem(p, e){
+  const label = e.no ? 'Ward ' + e.no + ' – ' + e.n : e.n;
+  const path = [...(p ? p.path : []), e.c];
+  return {key: path.join('/'), c: e.c, label, s: e.s || '', path,
+          labels: [...(p ? p.labels : []), label], ctx: p ? p.labels.join(' › ') : ''};
+}
+async function buildItems(j){
+  if (j === 0) return (await load('states.json')).map(e => mkItem(null, e));
+  const parents = [...L[j-1].sel.values()].sort((a, b) => a.labels.join('|').localeCompare(b.labels.join('|')));
+  const kids = new Array(parents.length).fill(null).map(() => []);
+  const errs = [];
+  await pool(parents, 8, async (p, k) => {
+    try { kids[k] = (await load(childFile(j, p))).map(e => mkItem(p, e)); }
+    catch (e) { errs.push(e.message); }
   });
-  s.disabled = list.length === 0;
+  if (errs.length) toast('Could not load: ' + errs[0] + (errs.length > 1 ? ' (+' + (errs.length - 1) + ' more)' : ''), false);
+  const out = [];
+  kids.forEach(a => { for (const it of a) out.push(it); });
+  return out;
 }
-function reset(from){
-  for (let i = from; i < 4; i++){ fill(sel[i], [], '— select —'); sel[i].disabled = true; }
-  show();
+
+/* ---------- building the UI ---------- */
+function buildSteps(){
+  el('steps').innerHTML = [0,1,2,3].map(j => `
+    <div class="step" id="st${j}">
+      <div class="num">${j + 1}</div>
+      <div>
+        <div class="lbl" id="lbl${j}"></div>
+        <button class="pk-btn" id="btn${j}" type="button" aria-expanded="false" data-j="${j}">
+          <span><span class="txt"></span><span class="badge"></span></span><span class="caret">▾</span>
+        </button>
+        <div class="panel" id="pn${j}" hidden>
+          <div class="ptop">
+            <input type="search" id="q${j}" placeholder="Search…" data-j="${j}" autocomplete="off">
+            <button class="mini" type="button" data-act="all" data-j="${j}">Select all</button>
+            <button class="mini ghost" type="button" data-act="none" data-j="${j}">Clear</button>
+          </div>
+          <div class="list" id="list${j}" data-j="${j}"></div>
+        </div>
+        <div class="chips" id="chips${j}"></div>
+      </div>
+    </div>`).join('');
 }
-function labels(){
-  const t = mode === 'rural'
-    ? ['State / UT','District','Sub-district','Village']
-    : ['State / UT','District','Urban local body (ULB)','Ward'];
-  t.forEach((x,i) => lab[i].textContent = x);
+function renderLevel(j){                       // button, chips, panel visibility (not the list)
+  const M = META(), S = L[j];
+  const off = j > 0 && L[j-1].sel.size === 0;
+  const btn = el('btn' + j);
+  btn.disabled = off;
+  el('st' + j).classList.toggle('off', off);
+  el('lbl' + j).textContent = M[j][0];
+  let txt;
+  if (off) txt = 'Select ' + M[j-1][2] + ' first';
+  else if (S.loading) txt = 'Loading…';
+  else if (!S.items.length) txt = 'No entries';
+  else txt = S.sel.size ? 'Change selection' : 'Choose ' + M[j][1];
+  btn.querySelector('.txt').textContent = txt;
+  const b = btn.querySelector('.badge');
+  b.textContent = S.sel.size ? S.sel.size + ' selected' : '';
+  b.classList.toggle('on', S.sel.size > 0);
+  const open = openIdx === j && !off;
+  btn.setAttribute('aria-expanded', open);
+  el('pn' + j).hidden = !open;
+  const sel = [...S.sel.values()], show = sel.slice(0, 6);
+  el('chips' + j).innerHTML = show.map(it =>
+      `<span class="chip"><span title="${esc(it.ctx ? it.ctx + ' › ' + it.label : it.label)}">${esc(it.label)}</span>` +
+      `<button type="button" aria-label="Remove" data-j="${j}" data-key="${esc(it.key)}">✕</button></span>`).join('') +
+    (sel.length > 6 ? `<span class="chip more">+${sel.length - 6} more</span>` : '');
+}
+function renderList(j){
+  const S = L[j], q = S.q.trim().toLowerCase();
+  const hide = mode === 'rural' && j === 3 && el('hideUninh').checked;
+  S.vis = S.items.filter(it => !(hide && it.s) && (!q || (it.label + ' ' + it.ctx + ' ' + it.c).toLowerCase().includes(q)));
+  const part = S.vis.slice(0, S.shown);
+  let h = part.map(it =>
+    `<label class="it"><input type="checkbox" data-key="${esc(it.key)}"${S.sel.has(it.key) ? ' checked' : ''}>` +
+    `<span class="t">${esc(it.label)}${it.s ? ' <em>(' + esc(it.s) + ')</em>' : ''}` +
+    `<small>${esc([it.ctx, it.c].filter(Boolean).join(' · '))}</small></span></label>`).join('');
+  if (!S.vis.length) h = '<div class="note">Nothing matches.</div>';
+  else if (S.vis.length > S.shown)
+    h += `<div class="note">Showing ${S.shown} of ${S.vis.length}. Type to search, or <button type="button" data-act="more" data-j="${j}">show more</button></div>`;
+  el('list' + j).innerHTML = h;
+  document.querySelector(`#pn${j} [data-act=all]`).textContent = 'Select all (' + S.vis.length + ')';
+}
+function renderAll(){ for (let j = 0; j < 4; j++) renderLevel(j); if (openIdx >= 0) renderList(openIdx); updateSummary(); }
+
+function updateSummary(){
+  const M = META(), parts = [];
+  for (let j = 0; j < 4; j++){
+    const n = L[j].sel.size;
+    if (n) parts.push('<b>' + n + '</b> ' + (n === 1 ? M[j][2] : M[j][1]));
+  }
+  el('sum').innerHTML = parts.length ? 'Selected: ' + parts.join(' · ') : 'Nothing selected yet.';
+  const n = L[3].sel.size;
+  el('bSubmit').disabled = n === 0;
+  el('bSubmit').textContent = n ? 'Submit (' + n + ')' : 'Submit';
   el('hideBox').style.display = mode === 'rural' ? '' : 'none';
 }
-function path(level){
-  const [st, d, m] = [sel[0].value, sel[1].value, sel[2].value];
-  if (level === 1) return st + '/' + mode + '/districts.json';
-  if (level === 2) return st + '/' + mode + '/' + d + '/' + (mode === 'rural' ? 'subdistricts.json' : 'ulbs.json');
-  if (level === 3) return st + '/' + mode + '/' + d + '/' + m + '/' + (mode === 'rural' ? 'villages.json' : 'wards.json');
+
+/* ---------- cascade ---------- */
+function scheduleRefresh(k){
+  pendingK = Math.min(pendingK, k);
+  clearTimeout(timer);
+  timer = setTimeout(() => { const kk = pendingK; pendingK = 9; refreshFrom(kk); }, 180);
+  updateSummary();
 }
-async function next(level){           // level = index of the select that changed
-  el('err').textContent = '';
-  reset(level + 1);
-  if (!sel[level].value) return;
-  try {
-    let list = await load(path(level + 1));
-    if (mode === 'rural' && level === 2 && el('hideUninh').checked) list = list.filter(v => !v.s);
-    fill(sel[level + 1], list, '— select —');
-    if (!list.length) el('err').textContent = 'No entries found for this selection.';
-  } catch(e){
-    el('err').textContent = 'Could not load: ' + e.message;
+async function refreshFrom(k){
+  const g = ++gen;
+  L.forEach(S => S.loading = false);
+  for (let j = k + 1; j < 4; j++){
+    L[j].loading = L[j-1].sel.size > 0; renderLevel(j);
+    const items = await buildItems(j);
+    if (g !== gen) return;
+    L[j].items = items; L[j].loading = false;
+    const keep = new Map();
+    items.forEach(it => { if (L[j].sel.has(it.key)) keep.set(it.key, it); });
+    L[j].sel = keep;
+    L[j].q = ''; el('q' + j).value = ''; L[j].shown = 200;
+    renderLevel(j);
+    if (openIdx === j) renderList(j);
   }
+  updateSummary();
 }
-function show(){
-  const names = [], parts = [];
-  const nm = ['State','District', mode === 'rural' ? 'Sub-district' : 'ULB', mode === 'rural' ? 'Village' : 'Ward'];
-  sel.forEach((s,i) => {
-    if (s.value){
-      const o = s.selectedOptions[0];
-      parts.push('<b>' + nm[i] + ':</b> ' + o.textContent + ' <small>(code ' + s.value + ')</small>');
-    }
+async function loadStates(){
+  const g = ++gen;
+  L[0].loading = true; renderLevel(0);
+  try { const items = await buildItems(0); if (g !== gen) return; L[0].items = items; }
+  catch (e) { toast('Could not load states.json: ' + e.message, false); }
+  L[0].loading = false; renderAll();
+}
+
+/* ---------- table ---------- */
+function renderTable(){
+  const tb = document.querySelector('#tbl tbody');
+  tb.innerHTML = rows.slice(0, tableLimit).map((r, i) =>
+    `<tr><td>${i + 1}</td><td><span class="tag ${r.mode}">${r.mode === 'rural' ? 'Rural' : 'Urban'}</span></td>` +
+    r.labels.map((n, k) => `<td>${esc(n)} <small>(${esc(r.codes[k])})</small></td>`).join('') +
+    `<td><button class="x" type="button" aria-label="Remove row" data-key="${esc(r.key)}">✕</button></td></tr>`).join('');
+  el('count').textContent = '(' + rows.length + ')';
+  el('empty').style.display = rows.length ? 'none' : '';
+  el('tw').style.display = rows.length ? '' : 'none';
+  el('swipe').classList.toggle('on', rows.length > 0);
+  el('bClearTbl').disabled = !rows.length;
+  const more = rows.length - tableLimit;
+  el('tmore').hidden = more <= 0;
+  if (more > 0) el('tmore').textContent = 'Show more (' + more + ' remaining)';
+}
+function toast(t, ok){
+  const m = el('msg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad');
+  clearTimeout(toastT); toastT = setTimeout(() => { m.textContent = ''; }, 6000);
+}
+function submit(){
+  const picked = [...L[3].sel.values()];
+  if (!picked.length){ toast('Select at least one ' + META()[3][2] + ' first.', false); return; }
+  let added = 0, dup = 0;
+  picked.forEach(it => {
+    const key = mode + '|' + it.key;
+    if (seen.has(key)){ dup++; return; }
+    seen.add(key); rows.push({key, mode, labels: it.labels, codes: it.path}); added++;
   });
-  el('out').innerHTML = parts.join('<br>');
+  renderTable();
+  toast(added ? 'Added ' + added + ' to the table' + (dup ? ' (' + dup + ' already there)' : '') + '.'
+              : 'All selected locations are already in the table.', added > 0);
 }
-async function start(){
-  labels(); reset(0);
-  try { fill(sel[0], await load('states.json'), '— select —'); }
-  catch(e){ el('err').textContent = 'Could not load states.json: ' + e.message; }
+function clearForm(){
+  gen++; clearTimeout(timer); pendingK = 9;
+  L.forEach((S, j) => { S.sel = new Map(); S.q = ''; S.shown = 200; S.loading = false; if (j > 0) S.items = []; el('q' + j).value = ''; });
+  openIdx = -1;
+  renderAll();
 }
-[0,1,2].forEach(i => sel[i].addEventListener('change', () => next(i)));
-sel[3].addEventListener('change', show);
-el('hideUninh').addEventListener('change', () => { if (sel[2].value) next(2); });
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const j = +t.dataset.j;
+  if (t.classList.contains('pk-btn')){
+    openIdx = openIdx === j ? -1 : j;
+    renderAll();
+  } else if (t.dataset.act === 'all'){
+    L[j].vis.forEach(it => L[j].sel.set(it.key, it));
+    renderLevel(j); renderList(j); scheduleRefresh(j);
+  } else if (t.dataset.act === 'none'){
+    L[j].sel = new Map();
+    renderLevel(j); renderList(j); scheduleRefresh(j);
+  } else if (t.dataset.act === 'more'){
+    L[j].shown += 200; renderList(j);
+  } else if (t.closest('.chip') && t.dataset.key){
+    L[j].sel.delete(t.dataset.key);
+    renderLevel(j); if (openIdx === j) renderList(j); scheduleRefresh(j);
+  } else if (t.classList.contains('x')){
+    const i = rows.findIndex(r => r.key === t.dataset.key);
+    if (i >= 0){ seen.delete(rows[i].key); rows.splice(i, 1); renderTable(); }
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  const list = t.closest && t.closest('.list');
+  if (list && t.type === 'checkbox'){
+    const j = +list.dataset.j, it = L[j].items.find(x => x.key === t.dataset.key);
+    if (it){ t.checked ? L[j].sel.set(it.key, it) : L[j].sel.delete(it.key); }
+    renderLevel(j); scheduleRefresh(j);
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.type === 'search'){ const j = +t.dataset.j; L[j].q = t.value; L[j].shown = 200; renderList(j); }
+});
+el('hideUninh').addEventListener('change', () => {
+  if (el('hideUninh').checked) for (const [k, it] of [...L[3].sel]) if (it.s) L[3].sel.delete(k);
+  renderLevel(3); if (openIdx === 3) renderList(3); updateSummary();
+});
+el('bSubmit').onclick = submit;
+el('bClear').onclick = () => { clearForm(); toast('', true); };
+el('bClearTbl').onclick = () => {
+  if (!rows.length || !confirm('Remove all ' + rows.length + ' rows from the table?')) return;
+  rows.length = 0; seen.clear(); tableLimit = 200; renderTable();
+};
+el('tmore').onclick = () => { tableLimit += 200; renderTable(); };
 function setMode(m){
   mode = m;
   el('bRural').classList.toggle('on', m === 'rural');
   el('bUrban').classList.toggle('on', m === 'urban');
-  start();
+  clearForm(); toast('', true); loadStates();
 }
 el('bRural').onclick = () => setMode('rural');
 el('bUrban').onclick = () => setMode('urban');
-start();
+
+buildSteps(); renderTable(); renderAll(); loadStates();
 </script>
 </body>
 </html>

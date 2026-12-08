@@ -86,15 +86,15 @@
   .wm{position:fixed;right:10px;bottom:8px;font-size:11px;opacity:.55;color:#1b2a35;text-decoration:none;z-index:10;background:rgba(255,255,255,.6);padding:1px 4px;border-radius:4px}
   .wm:hover{opacity:.95}
 
-  /* Impact zone */
-  .zseg{display:flex;gap:8px}
-  .zseg button{flex:1;padding:10px 8px;border:1px solid #c5d0d8;border-radius:10px;background:#fff;font-size:16px;font-weight:800;color:var(--ink)}
-  .zseg button small{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:2px}
-  .zseg button:disabled{background:#f0f3f5;color:#98a6b1;border-style:dashed}
-  .zseg button[data-zone=DIZ].on{background:#fff3dc;border-color:#d98a00;color:#8a5200}
-  .zseg button[data-zone=IIZ].on{background:#e5eeff;border-color:#2b6bd6;color:#1d4fa3}
-  .zhint{font-size:12px;color:var(--mute);margin-top:6px}
-  #stZ.need{outline:2px solid var(--bad);outline-offset:4px;border-radius:10px}
+  /* Impact zone: chosen per row in the table */
+  .mini:disabled,.btns button:disabled{opacity:.45}
+  .tbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .zbtns{display:flex;gap:6px;flex-wrap:wrap}
+  .zcount{font-size:13px;color:var(--mute)}
+  tr.un{background:#fff1ee !important}
+  tr.flash{animation:fl 1.6s}
+  @keyframes fl{0%,60%{background:#ffe3e0}100%{background:transparent}}
+  .zsel.none{border-color:var(--bad);color:var(--bad);background:#fff}
   .zsel{font-size:12px;font-weight:800;border:1px solid #c5d0d8;border-radius:8px;padding:4px 6px;background:#fff}
   .zsel.DIZ{background:#fff3dc;border-color:#d98a00;color:#8a5200}
   .zsel.IIZ{background:#e5eeff;border-color:#2b6bd6;color:#1d4fa3}
@@ -114,17 +114,6 @@
     </div>
     <div id="steps"></div>
     <label class="chk" id="hideBox"><input type="checkbox" id="hideUninh" checked> Hide uninhabited villages</label>
-    <div class="step off" id="stZ">
-      <div class="num">5</div>
-      <div>
-        <div class="lbl">Impact zone <span style="color:var(--bad)">*</span></div>
-        <div class="zseg" id="zseg">
-          <button type="button" data-zone="DIZ" disabled>DIZ<small>Direct Impact Zone</small></button>
-          <button type="button" data-zone="IIZ" disabled>IIZ<small>Indirect Impact Zone</small></button>
-        </div>
-        <div class="zhint" id="zhint"></div>
-      </div>
-    </div>
     <div class="sum" id="sum">Nothing selected yet.</div>
     <div class="btns">
       <button id="bSubmit" class="primary" type="button" disabled>Submit</button>
@@ -138,15 +127,26 @@
       <h2>Submitted locations <span id="count" style="color:var(--mute);font-weight:500">(0)</span></h2>
       <button id="bClearTbl" class="mini ghost" type="button">Clear table</button>
     </div>
+    <div class="tbar" id="tbar" style="display:none">
+      <span class="zcount" id="tzcount"></span>
+      <div class="zbtns">
+        <button type="button" class="mini" data-tbulk="DIZ">Untagged → DIZ</button>
+        <button type="button" class="mini" data-tbulk="IIZ">Untagged → IIZ</button>
+      </div>
+    </div>
     <p class="swipe" id="swipe">Swipe sideways to see all columns →</p>
     <div class="tw" id="tw">
       <table id="tbl">
-        <thead><tr><th>#</th><th>Sector</th><th>State / UT</th><th>District</th><th>Sub-district / ULB</th><th>Village / Ward</th><th>Zone</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>Zone *</th><th>Sector</th><th>State / UT</th><th>District</th><th>Sub-district / ULB</th><th>Village / Ward</th><th></th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
     <div id="empty" class="empty">No locations submitted yet.</div>
     <button id="tmore" class="mini tmore" type="button" hidden></button>
+    <div class="btns" style="margin-top:14px">
+      <button id="bSave" class="primary" type="button" disabled>Save (download CSV)</button>
+    </div>
+    <div class="msg" id="tmsg" role="status"></div>
   </div>
 </main>
 
@@ -166,7 +166,6 @@ const META = () => mode === 'rural'
 const L = [0,1,2,3].map(() => ({items:[], sel:new Map(), q:'', shown:200, loading:false, vis:[]}));
 let openIdx = -1, gen = 0, timer = null, pendingK = 9, tableLimit = 200, toastT = null;
 const rows = [], seen = new Map();       // seen: key -> row
-let zone = '';                           // 'DIZ' | 'IIZ' chosen for the current selection
 
 /* ---------- data loading ---------- */
 const cache = {}, inflight = {};
@@ -280,6 +279,13 @@ function renderAll(){ for (let j = 0; j < 4; j++) renderLevel(j); if (openIdx >=
 function noWardUlbs(){                         // selected ULBs that LGD lists with no wards
   return mode === 'urban' ? [...L[2].sel.values()].filter(it => it.w) : [];
 }
+/* everything that will be submitted: the selected villages / wards (plus ULBs that have no wards at all) */
+function pickList(){
+  const out = [...L[3].sel.values()].map(it => ({key: mode + '|' + it.key, label: it.label, ctx: it.ctx, labels: it.labels, codes: it.path}));
+  noWardUlbs().forEach(it => out.push({key: mode + '|' + it.key + '|noward', label: it.label + ' (no wards in LGD)', ctx: it.ctx,
+    labels: [...it.labels, '— (no wards in LGD)'], codes: [...it.path, '']}));
+  return out;
+}
 function updateSummary(){
   const M = META(), parts = [];
   for (let j = 0; j < 4; j++){
@@ -290,14 +296,8 @@ function updateSummary(){
   const nw = noWardUlbs().length;
   if (nw) el('sum').innerHTML += '<br><span style="color:#9a6a00">' + nw + ' ULB' + (nw > 1 ? 's' : '') + ' without wards in LGD will be submitted as the ULB itself.</span>';
   const n = L[3].sel.size + nw;
-  if (n === 0) zone = '';
-  if (n && zone) el('sum').innerHTML += '<br>Impact zone: <b>' + zone + '</b>';
   el('bSubmit').disabled = n === 0;
   el('bSubmit').textContent = n ? 'Submit (' + n + ')' : 'Submit';
-  document.querySelectorAll('#zseg button').forEach(b => { b.disabled = n === 0; b.classList.toggle('on', zone === b.dataset.zone); });
-  el('stZ').classList.toggle('off', n === 0);
-  el('zhint').textContent = n === 0 ? 'Select ' + META()[3][1] + ' first, then tag them as DIZ or IIZ.'
-    : zone ? 'The ' + n + ' selected will be tagged ' + zone + '.' : 'Choose DIZ or IIZ for the ' + n + ' selected.';
   el('hideBox').style.display = mode === 'rural' ? '' : 'none';
 }
 
@@ -337,49 +337,78 @@ async function loadStates(){
 function renderTable(){
   const tb = document.querySelector('#tbl tbody');
   tb.innerHTML = rows.slice(0, tableLimit).map((r, i) =>
-    `<tr><td>${i + 1}</td><td><span class="tag ${r.mode}">${r.mode === 'rural' ? 'Rural' : 'Urban'}</span></td>` +
-    r.labels.map((n, k) => `<td>${esc(n)}${r.codes[k] ? ' <small>(' + esc(r.codes[k]) + ')</small>' : ''}</td>`).join('') +
-    `<td><select class="zsel ${r.zone}" data-key="${esc(r.key)}" aria-label="Impact zone">` +
+    `<tr class="${r.zone ? '' : 'un'}"><td>${i + 1}</td>` +
+    `<td><select class="zsel ${r.zone || 'none'}" data-key="${esc(r.key)}" aria-label="Impact zone">` +
+      `<option value=""${r.zone ? '' : ' selected'}>Select zone</option>` +
       `<option value="DIZ"${r.zone === 'DIZ' ? ' selected' : ''}>DIZ</option><option value="IIZ"${r.zone === 'IIZ' ? ' selected' : ''}>IIZ</option></select></td>` +
+    `<td><span class="tag ${r.mode}">${r.mode === 'rural' ? 'Rural' : 'Urban'}</span></td>` +
+    r.labels.map((n, k) => `<td>${esc(n)}${r.codes[k] ? ' <small>(' + esc(r.codes[k]) + ')</small>' : ''}</td>`).join('') +
     `<td><button class="x" type="button" aria-label="Remove row" data-key="${esc(r.key)}">✕</button></td></tr>`).join('');
   el('count').textContent = '(' + rows.length + ')';
   el('empty').style.display = rows.length ? 'none' : '';
   el('tw').style.display = rows.length ? '' : 'none';
   el('swipe').classList.toggle('on', rows.length > 0);
   el('bClearTbl').disabled = !rows.length;
+  tableCounts();
   const more = rows.length - tableLimit;
   el('tmore').hidden = more <= 0;
   if (more > 0) el('tmore').textContent = 'Show more (' + more + ' remaining)';
+}
+function tableCounts(){                       // tagged / untagged counters, shortcut bar and Save button state
+  const un = rows.filter(r => !r.zone).length, tagged = rows.length - un;
+  el('tbar').style.display = un ? '' : 'none';
+  el('tzcount').innerHTML = '<b>' + tagged + '</b> tagged · <b style="color:' + (un ? 'var(--bad)' : 'var(--ok)') + '">' + un + '</b> need a zone';
+  el('bSave').disabled = rows.length === 0;
+}
+function tmsg(t, ok){
+  const m = el('tmsg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad');
+  clearTimeout(tmsg.t); tmsg.t = setTimeout(() => { m.textContent = ''; }, 7000);
+}
+function saveCsv(){
+  if (!rows.length){ tmsg('Nothing to save yet.', false); return; }
+  const un = rows.filter(r => !r.zone);
+  if (un.length){
+    tmsg(un.length + ' of ' + rows.length + ' rows still need DIZ or IIZ. Choose a zone for every row, then save.', false);
+    const i = rows.indexOf(un[0]);
+    if (i < tableLimit){
+      const tr = document.querySelectorAll('#tbl tbody tr')[i];
+      if (tr){ tr.scrollIntoView({block: 'center', behavior: 'smooth'}); tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash'); }
+    }
+    return;
+  }
+  const cell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const head = ['S.No', 'Sector', 'State/UT', 'State code', 'District', 'District code', 'Sub-district / ULB', 'Sub-district / ULB code',
+                'Village / Ward', 'Village / Ward code', 'Impact zone'];
+  const lines = [head.map(cell).join(',')];
+  rows.forEach((r, i) => lines.push([i + 1, r.mode === 'rural' ? 'Rural' : 'Urban',
+    r.labels[0], r.codes[0], r.labels[1], r.codes[1], r.labels[2], r.codes[2], r.labels[3], r.codes[3], r.zone].map(cell).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'lgd_locations_' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  tmsg('Saved ' + rows.length + ' rows as ' + a.download + '.', true);
 }
 function toast(t, ok){
   const m = el('msg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad');
   clearTimeout(toastT); toastT = setTimeout(() => { m.textContent = ''; }, 6000);
 }
 function submit(){
-  const picked = [...L[3].sel.values()].map(it => ({key: mode + '|' + it.key, labels: it.labels, codes: it.path}));
-  noWardUlbs().forEach(it => picked.push({key: mode + '|' + it.key + '|noward', labels: [...it.labels, '— (no wards in LGD)'], codes: [...it.path, '']}));
+  const picked = pickList();
   if (!picked.length){ toast('Select at least one ' + META()[3][2] + ' first.', false); return; }
-  if (!zone){
-    toast('Tag the selection as DIZ or IIZ before submitting.', false);
-    const z = el('stZ'); z.classList.add('need'); z.scrollIntoView({block: 'center', behavior: 'smooth'});
-    setTimeout(() => z.classList.remove('need'), 2400);
-    return;
-  }
-  let added = 0, dup = 0, diff = 0;
+  let added = 0, dup = 0;
   picked.forEach(r => {
-    const ex = seen.get(r.key);
-    if (ex){ dup++; if (ex.zone !== zone) diff++; return; }
-    const row = {key: r.key, mode, labels: r.labels, codes: r.codes, zone};
+    if (seen.has(r.key)){ dup++; return; }
+    const row = {key: r.key, mode, labels: r.labels, codes: r.codes, zone: ''};
     seen.set(r.key, row); rows.push(row); added++;
   });
   renderTable();
-  const note = diff ? ' (' + diff + ' already there under a different zone – change it in the table)' : '';
-  toast(added ? 'Added ' + added + ' as ' + zone + (dup ? ' (' + dup + ' already there)' : '') + '.'
-              : 'All selected locations are already in the table' + note + '.', added > 0);
-  if (added){ zone = ''; updateSummary(); }
+  toast(added ? 'Added ' + added + ' to the table' + (dup ? ' (' + dup + ' already there)' : '') + ' – now choose DIZ or IIZ for each row.'
+              : 'All selected locations are already in the table.', added > 0);
 }
 function clearForm(){
-  gen++; clearTimeout(timer); pendingK = 9; zone = '';
+  gen++; clearTimeout(timer); pendingK = 9;
   L.forEach((S, j) => { S.sel = new Map(); S.q = ''; S.shown = 200; S.loading = false; if (j > 0) S.items = []; el('q' + j).value = ''; });
   openIdx = -1;
   renderAll();
@@ -388,7 +417,10 @@ function clearForm(){
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.zone){ zone = zone === t.dataset.zone ? '' : t.dataset.zone; updateSummary(); return; }
+  if (t.hasAttribute('data-tbulk')){                          // shortcut: give every untagged row the same zone
+    rows.forEach(r => { if (!r.zone) r.zone = t.dataset.tbulk; });
+    renderTable(); return;
+  }
   const j = +t.dataset.j;
   if (t.classList.contains('pk-btn')){
     openIdx = openIdx === j ? -1 : j;
@@ -413,7 +445,11 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.classList && t.classList.contains('zsel')){
     const r = seen.get(t.dataset.key);
-    if (r){ r.zone = t.value; t.className = 'zsel ' + t.value; }
+    if (r){
+      r.zone = t.value; t.className = 'zsel ' + (t.value || 'none');
+      const tr = t.closest('tr'); if (tr) tr.classList.toggle('un', !t.value);
+      tableCounts();
+    }
     return;
   }
   const list = t.closest && t.closest('.list');
@@ -432,6 +468,7 @@ el('hideUninh').addEventListener('change', () => {
   renderLevel(3); if (openIdx === 3) renderList(3); updateSummary();
 });
 el('bSubmit').onclick = submit;
+el('bSave').onclick = saveCsv;
 el('bClear').onclick = () => { clearForm(); toast('', true); };
 el('bClearTbl').onclick = () => {
   if (!rows.length || !confirm('Remove all ' + rows.length + ' rows from the table?')) return;

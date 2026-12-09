@@ -130,8 +130,6 @@
     <div class="tbar" id="tbar" style="display:none">
       <span class="zcount" id="tzcount"></span>
       <div class="zbtns">
-        <button type="button" class="mini" data-tbulk="DIZ">Untagged → DIZ</button>
-        <button type="button" class="mini" data-tbulk="IIZ">Untagged → IIZ</button>
       </div>
     </div>
     <p class="swipe" id="swipe">Swipe sideways to see all columns →</p>
@@ -339,7 +337,7 @@ function renderTable(){
   tb.innerHTML = rows.slice(0, tableLimit).map((r, i) =>
     `<tr class="${r.zone ? '' : 'un'}"><td>${i + 1}</td>` +
     `<td><select class="zsel ${r.zone || 'none'}" data-key="${esc(r.key)}" aria-label="Impact zone">` +
-      `<option value=""${r.zone ? '' : ' selected'}>Select zone</option>` +
+      `<option value="" hidden${r.zone ? '' : ' selected'}>Select zone</option>` +
       `<option value="DIZ"${r.zone === 'DIZ' ? ' selected' : ''}>DIZ</option><option value="IIZ"${r.zone === 'IIZ' ? ' selected' : ''}>IIZ</option></select></td>` +
     `<td><span class="tag ${r.mode}">${r.mode === 'rural' ? 'Rural' : 'Urban'}</span></td>` +
     r.labels.map((n, k) => `<td>${esc(n)}${r.codes[k] ? ' <small>(' + esc(r.codes[k]) + ')</small>' : ''}</td>`).join('') +
@@ -356,7 +354,7 @@ function renderTable(){
 }
 function tableCounts(){                       // tagged / untagged counters, shortcut bar and Save button state
   const un = rows.filter(r => !r.zone).length, tagged = rows.length - un;
-  el('tbar').style.display = un ? '' : 'none';
+  el('tbar').style.display = '';
   el('tzcount').innerHTML = '<b>' + tagged + '</b> tagged · <b style="color:' + (un ? 'var(--bad)' : 'var(--ok)') + '">' + un + '</b> need a zone';
   el('bSave').disabled = rows.length === 0 || un > 0;
   el('bSave').title = un ? 'Select DIZ or IIZ for every row to enable Save' : '';

@@ -87,7 +87,7 @@
   .wm:hover{opacity:.95}
 
   /* Impact zone: chosen per row in the table */
-  .mini:disabled,.btns button:disabled{opacity:.45}
+  .mini:disabled,.btns button:disabled,#bSave:disabled{opacity:.45;cursor:not-allowed}
   .tbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:10px}
   .zbtns{display:flex;gap:6px;flex-wrap:wrap}
   .zcount{font-size:13px;color:var(--mute)}
@@ -137,7 +137,7 @@
     <p class="swipe" id="swipe">Swipe sideways to see all columns →</p>
     <div class="tw" id="tw">
       <table id="tbl">
-        <thead><tr><th>#</th><th>Zone *</th><th>Sector</th><th>State / UT</th><th>District</th><th>Sub-district / ULB</th><th>Village / Ward</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th>DIZ/IIZ *</th><th>Sector</th><th>State / UT</th><th>District</th><th>Sub-district / ULB</th><th>Village / Ward</th><th></th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -358,7 +358,8 @@ function tableCounts(){                       // tagged / untagged counters, sho
   const un = rows.filter(r => !r.zone).length, tagged = rows.length - un;
   el('tbar').style.display = un ? '' : 'none';
   el('tzcount').innerHTML = '<b>' + tagged + '</b> tagged · <b style="color:' + (un ? 'var(--bad)' : 'var(--ok)') + '">' + un + '</b> need a zone';
-  el('bSave').disabled = rows.length === 0;
+  el('bSave').disabled = rows.length === 0 || un > 0;
+  el('bSave').title = un ? 'Select DIZ or IIZ for every row to enable Save' : '';
 }
 function tmsg(t, ok){
   const m = el('tmsg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'bad');

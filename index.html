@@ -290,8 +290,10 @@ function noWardUlbs(){                         // selected ULBs that LGD lists w
 }
 /* everything that will be submitted: the selected villages / wards (plus ULBs that have no wards at all) */
 function pickList(){
-  const out = [...L[3].sel.values()].map(it => ({key: mode + '|' + it.key, label: it.label, ctx: it.ctx, labels: it.labels, codes: it.path}));
-  noWardUlbs().forEach(it => out.push({key: mode + '|' + it.key + '|noward', label: it.label + ' (no wards in LGD)', ctx: it.ctx,
+  const out = [], got = new Set();
+  const add = o => { if (!got.has(o.key)){ got.add(o.key); out.push(o); } };   // a city that sits under two districts is counted once
+  [...L[3].sel.values()].forEach(it => add({key: mode + '|' + it.path[0] + '|' + (mode === 'urban' ? it.path[2] + '|' : '') + it.path[3], label: it.label, ctx: it.ctx, labels: it.labels, codes: it.path}));
+  noWardUlbs().forEach(it => add({key: mode + '|' + it.path[0] + '|' + it.path[2] + '|noward', label: it.label + ' (no wards in LGD)', ctx: it.ctx,
     labels: [...it.labels, '— (no wards in LGD)'], codes: [...it.path, '']}));
   return out;
 }

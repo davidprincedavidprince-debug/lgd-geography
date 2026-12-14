@@ -1,15 +1,6 @@
 # Assam: town / census-town named villages + Guwahati (Dispur, Guwahati sub-districts)
 # one LGD village code per line; text after # is only a label
-280885  # Dhubri / Golakganj Pt / Golokganj (Ct)
-282249  # Goalpara / Balijana / Bhalukdubi (Ct)
-282403  # Goalpara / Matia / Kharijapikon (Ct)
 286508  # Biswanath / Na-Duar / Chatia Rev.Town
-291253  # Dibrugarh / Dibrugarh West / Niz- Mankata (Ct)
-291355  # Dibrugarh / Dibrugarh East / Barbari (Amc Area) (Ct)
-291703  # Dibrugarh / Tengakhat / Duliajan Oil Town (Ct)
-292421  # Dibrugarh / Naharkatiya / Namrup (Ct)
-299381  # Cachar / Silchar / Dudhpatil Pt V (Ct)
-299382  # Cachar / Silchar / Ambicapur Pt VIII (Ct)
 303427  # Kamrup / North Guwahati / Silagrant Town
 946032  # Nagaon / Nagaon / Town Haabor
 946033  # Nagaon / Nagaon / Town Nagaon

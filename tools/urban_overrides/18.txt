@@ -238,3 +238,9 @@
 962421  # Chirang / Sidli / Basugaon Town Pt-I
 962422  # Chirang / Sidli / Basugaon Town Pt-III
 962427  # Chirang / Bijni / Bijni Town
+303430  # Kamrup Metro / Dispur / Kalitakuchi N.C.
+303434  # Kamrup Metro / Dispur / Kharghuli
+303435  # Kamrup Metro / Dispur / Narengi (Og)
+303431  # Kamrup Metro / Dispur / No.1 Bonda Grant
+303432  # Kamrup Metro / Dispur / No.2 Bonda Grant
+303433  # Kamrup Metro / Dispur / Tintukura N.C.

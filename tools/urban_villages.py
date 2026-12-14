@@ -3,6 +3,8 @@
 data/<state code>/hidden_areas.json (districts / sub-districts left with no rural villages).
 Reads the LGD 'All Villages ... category-wise and Urban villages mapped with urban local bodies'
 download (.xlsx, one state or all India). Streams the file, so it needs little memory.
+Hand-picked extra villages to hide are read from <repo>/tools/urban_overrides/<state code>.txt
+(one village code per line, '#' starts a label) and treated exactly like LGD's Urban villages.
 Only writes NEW files and a QA note; existing data files are never touched.
 Usage: python3 tools/urban_villages.py <folder with the .xlsx files> <repo folder>"""
 import sys, os, re, json, zipfile, glob, collections
@@ -41,6 +43,12 @@ def main(src, repo):
     counts = collections.defaultdict(collections.Counter)
     both = collections.defaultdict(set)         # state -> 'name (code) in local body'
     names = {}
+    ov = collections.defaultdict(set)           # state -> hand-picked village codes to hide
+    for fp in glob.glob(os.path.join(repo, 'tools', 'urban_overrides', '*.txt')):
+        st0 = os.path.basename(fp)[:-4]
+        for line in open(fp, encoding='utf-8'):
+            c = line.split('#')[0].strip()
+            if c.isdigit(): ov[st0].add(str(int(c)))
     dist = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))   # state -> district -> [rows, urban rows]
     sub = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))    # state -> sub-district -> [rows, urban rows]
     for f in files:
@@ -52,10 +60,11 @@ def main(src, repo):
             n += 1
             names[st] = r.get('C', '')
             counts[st][cat] += 1
-            u = 1 if cat == 'Urban' else 0
+            hide = cat == 'Urban' or vc in ov[st]
+            u = 1 if hide else 0
             for tab, key in ((dist, num(r.get('D', ''))), (sub, num(r.get('F', '')))):
                 if key: tab[st][key][0] += 1; tab[st][key][1] += u
-            if cat == 'Urban': urban[st].add(vc)
+            if hide: urban[st].add(vc)
             elif cat == 'Both': both[st].add(f"{r.get('I', '')} ({vc}) in {r.get('L', '')}")
         print('read', n, 'rows from', os.path.basename(f), flush=True)
     for st in sorted(counts, key=int):
@@ -68,9 +77,9 @@ def main(src, repo):
         with open(f'{repo}/data/{st}/hidden_areas.json', 'w') as fh: json.dump(hid, fh, separators=(',', ':'))
         os.makedirs(f'{repo}/data/_qa', exist_ok=True)
         with open(f'{repo}/data/_qa/{st}_urban_villages.json', 'w') as fh:
-            json.dump({'state': names[st], 'hidden_urban_villages': len(codes), 'hidden_districts': len(hid['d']), 'hidden_subdistricts': len(hid['s']), 'category_rows': dict(counts[st]),
+            json.dump({'state': names[st], 'hidden_urban_villages': len(codes), 'hand_picked_overrides': len(ov[st]), 'hidden_districts': len(hid['d']), 'hidden_subdistricts': len(hid['s']), 'category_rows': dict(counts[st]),
                        'both_rural_and_urban_kept_visible': sorted(both[st])}, fh, indent=1, ensure_ascii=False)
-        print(st, names[st], '| urban villages hidden:', len(codes), '| districts/sub-districts hidden:', len(hid['d']), len(hid['s']), '| both (kept):', len(both[st]),
+        print(st, names[st], '| urban villages hidden:', len(codes), '| districts/sub-districts hidden:', len(hid['d']), len(hid['s']), '| hand-picked:', len(ov[st]), '| both (kept):', len(both[st]),
               '| unmapped (kept):', counts[st].get('Unmapped', 0), flush=True)
 
 if __name__ == '__main__':

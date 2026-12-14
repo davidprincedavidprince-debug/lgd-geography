@@ -1,6 +1,7 @@
 {
  "state": "Gujarat",
  "hidden_urban_villages": 633,
+ "hand_picked_overrides": 0,
  "hidden_districts": 0,
  "hidden_subdistricts": 30,
  "category_rows": {

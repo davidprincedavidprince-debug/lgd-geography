@@ -1,6 +1,7 @@
 {
  "state": "Maharashtra",
  "hidden_urban_villages": 1512,
+ "hand_picked_overrides": 0,
  "hidden_districts": 1,
  "hidden_subdistricts": 6,
  "category_rows": {

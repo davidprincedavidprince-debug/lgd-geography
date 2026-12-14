@@ -1,8 +1,9 @@
 {
  "state": "Assam",
- "hidden_urban_villages": 21,
+ "hidden_urban_villages": 259,
+ "hand_picked_overrides": 238,
  "hidden_districts": 0,
- "hidden_subdistricts": 0,
+ "hidden_subdistricts": 1,
  "category_rows": {
   "Rural": 26319,
   "Unmapped": 3166,

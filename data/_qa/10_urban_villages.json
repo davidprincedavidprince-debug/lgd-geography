@@ -1,6 +1,7 @@
 {
  "state": "Bihar",
  "hidden_urban_villages": 2397,
+ "hand_picked_overrides": 0,
  "hidden_districts": 0,
  "hidden_subdistricts": 1,
  "category_rows": {

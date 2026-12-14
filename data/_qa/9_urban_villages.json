@@ -1,6 +1,7 @@
 {
  "state": "Uttar Pradesh",
  "hidden_urban_villages": 5101,
+ "hand_picked_overrides": 0,
  "hidden_districts": 0,
  "hidden_subdistricts": 0,
  "category_rows": {

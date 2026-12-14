@@ -1,6 +1,7 @@
 {
  "state": "Telangana",
  "hidden_urban_villages": 776,
+ "hand_picked_overrides": 0,
  "hidden_districts": 1,
  "hidden_subdistricts": 29,
  "category_rows": {

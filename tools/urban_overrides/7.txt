@@ -1,0 +1,355 @@
+# Delhi: all villages LGD leaves unmapped (city / census-town localities)
+# one LGD village code per line; text after # is only a label
+63866  # Outer North / Narela / Lam Pur
+63867  # Outer North / Narela / Mamoor Pur
+63868  # Outer North / Narela / Singhu
+63869  # Outer North / Narela / Singhola
+63870  # Outer North / Narela / Hamid Pur
+63871  # Outer North / Narela / Taj Pur Kalan
+63872  # Outer North / Narela / Akbar Pur Majra
+63873  # Outer North / Narela / Palla
+63874  # Outer North / Narela / Qullak Pur
+63875  # Outer North / Narela / Jhangola
+63876  # Outer North / Narela / Sunger Pur Shahdara (Un-Inhabited)
+63877  # Outer North / Narela / Sunger Pur Delhi
+63878  # Outer North / Narela / Tigi Pur
+63879  # Outer North / Narela / Fateh Pur Jat
+63880  # Outer North / Narela / Kham Pur
+63881  # Outer North / Narela / Shah Pur Garhi
+63882  # Outer North / Narela / Kureni
+63883  # Outer North / Narela / Raja Pur Kalan (Un-Inhabited)
+63884  # Outer North / Narela / Sanoth
+63885  # Outer North / Narela / Ghoga
+63886  # Outer North / Bawana / Hareoli
+63887  # Outer North / Bawana / Ochandi
+63888  # Outer North / Bawana / Mungesh Pur
+63889  # Outer North / Bawana / Katewara
+63890  # Outer North / Bawana / Bazid Pur Thakran
+63891  # Outer North / Bawana / Nangal Thakran
+63892  # Outer North / Bawana / Sultan Pur Dabas
+63893  # Outer North / Narela / Iradat Nagar Alias Naya Bans
+63894  # Outer North / Narela / Holambi Khurd
+63895  # Outer North / Narela / Holambi Kalan
+63896  # Outer North / Narela / Zind Pur
+63897  # Outer North / Narela / Hiranki
+63898  # Outer North / Narela / Mohd. Pur Ramzan Pur
+63899  # Outer North / Narela / Tehri Daulat Pur (Un-Inhabited)
+63900  # Outer North / Narela / Garhi Khasru
+63901  # North / Burari / Nangli Poona
+63902  # Outer North / Narela / Bodh Pur Bija Pur
+63904  # Outer North / Bawana / Pansali
+63905  # Outer North / Narela / Bankner (Ct)
+63906  # Outer North / Narela / Bhor Garh (Ct)
+63907  # Outer North / Narela / Tikri Khurd (Ct)
+63908  # Outer North / Narela / Bakhtawar Pur (Ct)
+63909  # Outer North / Narela / Bankauli (Ct)
+63910  # Outer North / Narela / Ali Pur (Ct)
+63911  # North / Burari / Mukhmel Pur (Ct)
+63912  # North / Burari / Ibrahim Pur (Ct)
+63913  # North / Burari / Qadi Pur (Ct)
+63914  # North / Badli / Libas Pur (Ct)
+63915  # North / Badli / Siras Pur (Ct)
+63916  # Outer North / Narela / Khera Kalan (Ct)
+63917  # North / Adarsh Nagar / Timarpur
+63918  # Outer North / Bawana / Pehlad Pur Bangar (Ct)
+63919  # Outer North / Narela / Khera Khurd (Ct)
+63920  # Outer North / Bawana / Barwala (Ct)
+63921  # Outer North / Bawana / Pooth Khurd (Ct)
+63922  # Outer North / Bawana / Bawana (Ct)
+63923  # Outer North / Bawana / Darya Pur Kalan (Ct)
+63929  # North West / Rohini / Madan Pur Dabas
+63930  # Outer North / Mundka / Rasool Pur
+63932  # Outer North / Mundka / Chatesar
+63933  # Outer North / Mundka / Jonti
+63934  # Outer North / Mundka / Garhi Rindhala
+63935  # Outer North / Mundka / Nizam Pur Rashid Pur
+63937  # Outer North / Mundka / Lad Pur (Ct)
+63938  # Outer North / Mundka / Kanjhawala (Ct)
+63939  # Outer North / Mundka / Gheora (Ct)
+63940  # Outer North / Mundka / Rani Khera (Ct)
+63941  # North West / Kirari / Mubarak Pur Dabas (Ct)
+63942  # North West / Kirari / Kirari Suleman Nagar (Ct)
+63943  # North West / Kirari / Nithari (Ct)
+63944  # Outer North / Mundka / Mohammad Pur Majri (Ct)
+63945  # Outer North / Mundka / Karala (Ct)
+63946  # South / Malviya Nagar / Begum Pur (Ct)
+63947  # Outer North / Bawana / Pooth Kalan (Ct)
+63948  # North West / Kirari / Sultan Pur Majra (Ct)
+63949  # North / Adarsh Nagar / Shanjar Pur(Un-Inhabited)
+63950  # North / Badli / Bhalswa Jahangir Pur (Ct)
+63951  # North / Burari / Salem Pur Majra Burari
+63952  # North East / Karawal Nagar / Badar Pur Majra Burari
+63953  # North East / Karawal Nagar / Jagat Pur Ilaqa Shahdara (Un-Inhabited)
+63954  # North / Burari / Jagat Pur Ilaqa Delhi
+63955  # North / Burari / Mukand Pur (Ct)
+63956  # North / Burari / Kamal Pur Majra Burari (Ct)
+63957  # North / Burari / Burari (Ct)
+63958  # North / Burari / Jharoda Majra Burari (Ct)
+63959  # North East / Karawal Nagar / Badar Pur Khadar
+63960  # North / Burari / Pur Delhi
+63961  # North East / Karawal Nagar / Pur Shahdara
+63962  # North East / Karawal Nagar / Saba Pur Delhi
+63963  # North East / Karawal Nagar / Saba Pur Shahdara
+63964  # North East / Karawal Nagar / Sadat Pur Musalmanan (Un-Inhabited)
+63965  # North East / Karawal Nagar / Bihari Pur
+63967  # North East / Yamuna Vihar / Garhi Mendu
+63968  # North East / Karawal Nagar / Sadat Pur Gujran (Ct)
+63969  # North East / Karawal Nagar / Baqiabad (Ct)
+63970  # North East / Karawal Nagar / Karawal Nagar (Ct)
+63972  # North East / Gokalpur / Jiwan Pur Alias Johri Pur (Ct)
+63973  # North East / Karawal Nagar / Mustafabad (Ct)
+63974  # North East / Yamuna Vihar / Khan Pur Dhani (Ct)
+63976  # North East / Karawal Nagar / Khajoori Khas (Ct)
+63977  # North East / Karawal Nagar / Mir Pur Turk (Ct)
+63978  # North East / Gokalpur / Ziauddin Pur (Ct)
+63979  # North East / Gokalpur / Gokal Pur (Ct)
+63980  # North East / Shahdara / Babar Pur (Ct)
+63981  # North East / Shahdara / Jaffrabad (Ct)
+63982  # North East / Gokalpur / Mandoli (Ct)
+63983  # East / Gandhi Nagar / Shakar Pur Baramad (Ct)
+63984  # East / Gandhi Nagar / Shamas Pur
+63985  # East / Patparganj / Gharonda Neemka Bangar Alias Patpar Ganj (Ct)
+63986  # East / Patparganj / Gharoli (Ct)
+63987  # East / Patparganj / Kondli (Ct)
+63988  # East / Patparganj / Dallo Pura (Ct)
+63989  # East / Patparganj / Chilla Saroda Bangar (Ct)
+63990  # East / Patparganj / Chilla Saroda Khadar (Ct)
+63991  # West / Vikaspuri / Hastsal (Ct)
+63992  # West / Vikaspuri / Raja Pur Khurd (Ct)
+63993  # Outer North / Mundka / Neel Wal
+63995  # West / Vikaspuri / Bapraula (Ct)
+63996  # West / Vikaspuri / Tilang Pur Kotla (Ct)
+63997  # West / Vikaspuri / Shafi Pur Ranhola (Ct)
+63998  # Outer North / Mundka / Nilothi (Ct)
+63999  # North West / Nangloi Jat / Nangloi Jat (Ct)
+64001  # Outer North / Mundka / Mundka (Ct)
+64002  # West / Vikaspuri / Bakkar Wala (Ct)
+64003  # Outer North / Mundka / Tikri Kalan (Ct)
+64004  # South West / Najafgarh / Dichaon Kalan
+64005  # South West / Najafgarh / Surakh Pur
+64006  # South West / Najafgarh / Mundhela Khurd
+64007  # South West / Najafgarh / Mundhela Kalan
+64008  # South West / Najafgarh / Surera
+64009  # South West / Matiala / Kharkhari Nahar
+64010  # South West / Matiala / Paprawat
+64011  # South West / Matiala / Goela Khurd
+64012  # South West / Matiala / Qutab Pur
+64013  # South West / Matiala / Taj Pur Khurd
+64014  # South West / Matiala / Rewla Kham Pur
+64015  # South West / Matiala / Pindwala Kalan
+64016  # South West / Matiala / Kharkhari Jatmal
+64017  # South West / Matiala / Khera Dabar
+64018  # South West / Najafgarh / Samas Pur Khalsa
+64019  # South West / Najafgarh / Baqar Garh
+64020  # South West / Najafgarh / Isa Pur
+64021  # South West / Najafgarh / Qazi Pur
+64022  # South West / Najafgarh / Malik Pur Zer-Najafgarh
+64023  # South West / Matiala / Darya Pur Khurd
+64024  # South West / Matiala / Sher Pur Deri
+64025  # South West / Matiala / Kharkhari Rond
+64026  # South West / Matiala / Hasan Pur
+64027  # South West / Matiala / Daulat Pur
+64028  # South West / Matiala / Pindwala Khurd
+64029  # South West / Matiala / Kangan Heri
+64030  # South West / Bijwasan / Salah Pur
+64031  # South West / Matiala / Raghu Pur
+64032  # South West / Matiala / Badhosra
+64033  # South West / Matiala / Nanak Heri
+64034  # South West / Matiala / Jhatikra
+64035  # South West / Matiala / Asalat Pur Khawad
+64036  # South West / Matiala / Shikar Pur
+64037  # South West / Matiala / Jain Pur(Un-Inhabited)
+64039  # South West / Matiala / Jhuljhuli
+64040  # South West / Matiala / Sarang Pur
+64041  # South West / Najafgarh / Dhansa
+64042  # South West / Matiala / Ghalib Pur
+64043  # South West / Matiala / Raota
+64044  # South West / Matiala / Deorala
+64045  # South West / Najafgarh / Jharoda Kalan (Ct)
+64046  # South West / Najafgarh / Kair (Ct)
+64047  # South West / Najafgarh / Jaffar Pur Kalan (Ct)
+64048  # South West / Najafgarh / Ujwa (Ct)
+64049  # South West / Najafgarh / Mitraon (Ct)
+64050  # South West / Najafgarh / Khera (Ct)
+64051  # South West / Matiala / Dindar Pur (Ct)
+64052  # South West / Najafgarh / Roshan Pura Alias Dichaon Khurd (Ct)
+64053  # South West / Matiala / Nangli Sakrawati (Ct)
+64054  # South West / Matiala / Chhawala (Ct)
+64055  # New Delhi / Delhi Cantonment / Muradabad Pahari (Ct)
+64056  # South / Mehrauli / Kusum Pur (Ct)
+64057  # South West / Bijwasan / Malik Pur Kohi Alias Rang Puri (Ct)
+64058  # South West / Bijwasan / Sambhalka (Ct)
+64059  # South West / Bijwasan / Kapas Hera (Ct)
+64060  # South / Mehrauli / Rajokri (Ct)
+64061  # South / Chhatarpur / Ghitorni (Ct)
+64062  # South / Chhatarpur / Gadai Pur
+64063  # South / Chhatarpur / Satberi
+64064  # South / Chhatarpur / Shahur Pur
+64065  # South / Chhatarpur / Aya Nagar (Ct)
+64066  # South / Chhatarpur / Jona Pur (Ct)
+64067  # South / Chhatarpur / Fateh Pur Beri (Ct)
+64068  # South / Chhatarpur / Dera Mandi (Ct)
+64069  # South / Chhatarpur / Bhati (Ct)
+64070  # South / Chhatarpur / Asola (Ct)
+64071  # South / Chhatarpur / Chandan Hola (Ct)
+64072  # South / Chhatarpur / Sultan Pur (Ct)
+64073  # South / Chhatarpur / Chattar Pur (Ct)
+64074  # South / Chhatarpur / Maidan Garhi (Ct)
+64075  # South / Chhatarpur / Raj Pur Khurd (Ct)
+64076  # South / Deoli / Deoli (Ct)
+64077  # South / Chhatarpur / Neb Sarai (Ct)
+64078  # South / Chhatarpur / Saidul Azaib (Ct)
+64079  # South / Deoli / Tigri (Ct)
+64080  # South East / Kalkaji / Saidabad (Ct)
+64081  # South East / Kalkaji / Kotla Mahigiran (Ct)
+64082  # South East / Badarpur / Pul Pehlad (Ct)
+64083  # South East / Badarpur / Taj Pul (Ct)
+64084  # South East / Badarpur / Meethapur (Ct)
+64085  # South East / Badarpur / Molar Band (Ct)
+64086  # South East / Kalkaji / Aali (Ct)
+64087  # South East / Badarpur / Jait Pur (Ct)
+961251  # Old Delhi / Chandni Chowk / Delhi
+961252  # Central North / Model Town / Nimri
+961253  # North / Adarsh Nagar / Dhaka
+961262  # South East / Badarpur / Badarpur
+961263  # South East / Badarpur / Tehkhand
+961264  # South East / Badarpur / Tuglakabad
+961265  # South East / Jangpura / Behlolpur Khadar
+961266  # South East / Jangpura / Kotla Mubarakpur
+961267  # South East / Jangpura / Sarai Kale Khan
+961268  # South East / Jangpura / Garhi Jharia Maria
+961269  # South East / Jangpura / Raipur Khurd
+961270  # South East / Kalkaji / Bahapur
+961271  # South East / Kalkaji / Chak Chilla
+961272  # South East / Kalkaji / Jasola
+961273  # South East / Kalkaji / Joga Bai
+961274  # South East / Kalkaji / Khizarabad
+961275  # South East / Kalkaji / Kilokari
+961276  # South East / Kalkaji / Madanpur Khadar
+961277  # South East / Kalkaji / Okhla
+961278  # New Delhi / Delhi Cantonment / Basant Nagar
+961279  # New Delhi / Delhi Cantonment / Jadid Chhawni
+961280  # New Delhi / Delhi Cantonment / Nangal Raya
+961281  # New Delhi / Delhi Cantonment / Naraina
+961283  # Central / Patel Nagar / Basai Darapur
+961284  # Central / Patel Nagar / Khampur Raya
+961285  # Central / Patel Nagar / Sadhorah Khurd
+961286  # Central / Karol Bagh / Shadipur
+961287  # Central / Karol Bagh / Todapur
+961288  # Central North / Shakur Basti / Jawala Heri
+961289  # Central North / Shakur Basti / Mangolpur Kalan
+961290  # Central North / Shakur Basti / Peera Garhi
+961291  # Central North / Shakur Basti / Saleempur Majra Madipur
+961292  # Central North / Model Town / Chaukri Mubarakabad
+961293  # Central North / Model Town / Malik Pur Chhawni
+961294  # Central North / Model Town / Sadhora Kalan
+961295  # Central North / Model Town / Wazirpur
+961296  # Central North / Shalimar Bagh / Sahipur
+961297  # Central North / Shalimar Bagh / Pitampura
+961298  # Central North / Shalimar Bagh / Shakurpur
+961299  # Central North / Shalimar Bagh / Yakutpur
+961306  # Outer North / Bawana / Begumpur
+961307  # Outer North / Mundka / Hiran Kudna
+961308  # Outer North / Mundka / Madanpur Dabas
+961309  # Outer North / Mundka / Sawada
+961310  # Outer North / Narela / Narela
+961311  # Outer North / Bawana / Budhanpur
+961312  # West / Janakpuri / Asalatpur Khadar
+961313  # West / Janakpuri / Bindapur
+961314  # West / Vikaspuri / Budhela
+961315  # Outer North / Bawana / Chandpur
+961316  # North East / Shahdara / Chandrawal Shadara
+961317  # West / Janakpuri / Dabri
+961318  # East / Vishwas Nagar / Ghazipur
+961319  # North East / Yamuna Vihar / Ghonda Chauhan Bangar
+961320  # North East / Yamuna Vihar / Ghonda Chauhan Khadar
+961321  # North East / Shahdara / Ghonda Gujran Bangar
+961322  # North East / Yamuna Vihar / Ghonda Gujran Khadar
+961323  # East / Gandhi Nagar / Ghondli
+961324  # East / Patparganj / Ghronda Neem Ka Khadar
+961325  # East / Vishwas Nagar / Hasanpur
+961326  # Outer North / Bawana / Jat Khor
+961327  # East / Vishwas Nagar / Karkardooma
+961328  # West / Janakpuri / Kesopur
+961329  # East / Patparganj / Khichripur
+961330  # East / Gandhi Nagar / Khureji Khas
+961331  # East / Patparganj / Kotla
+961332  # East / Vishwas Nagar / Mandawli Fazalpur
+961333  # North East / Yamuna Vihar / Maujpur
+961334  # West / Janakpuri / Nangli Jalib
+961335  # East / Patparganj / Nangli Razapur
+961336  # West / Janakpuri / Nawada Mazara Hastal
+961337  # North East / Shahdara / Oidenpuri
+961338  # Outer North / Bawana / Punjab Khor
+961339  # Outer North / Bawana / Qutab Garh
+961340  # North East / Gokalpur / Saboli
+961341  # North East / Shahdara / Sakdarpur
+961342  # Outer North / Bawana / Salahpur Majra
+961343  # East / Gandhi Nagar / Seelampur
+961344  # Outer North / Bawana / Shahbad Daulatpur
+961345  # East / Gandhi Nagar / Shakarpur Khas
+961346  # West / Rajouri Garden / Chokhandi
+961347  # West / Rajouri Garden / Khiyala
+961348  # West / Rajouri Garden / Madipur
+961349  # West / Janakpuri / Posangipur
+961350  # West / Rajouri Garden / Tihar
+961351  # West / Rajouri Garden / Titarpur
+961352  # North / Adarsh Nagar / Azadpur
+961353  # North / Adarsh Nagar / Bharola
+961354  # North / Adarsh Nagar / Civil Station
+961355  # North / Adarsh Nagar / Dheerpur
+961356  # North / Adarsh Nagar / Peepal Thala
+961357  # North / Adarsh Nagar / Rajpur Chhawni
+961358  # North / Adarsh Nagar / Wazirabad
+961359  # South West / Najafgarh / Haibatpur
+961360  # South West / Najafgarh / Masooda Bad
+961361  # South West / Najafgarh / Najafgarh
+961362  # South West / Matiala / Amber Hai
+961363  # South West / Matiala / Ghuman Hera
+961364  # South West / Matiala / Kakrola
+961365  # South West / Matiala / Luharheri
+961366  # South West / Matiala / Matiala
+961367  # South West / Matiala / Pochanpur
+961368  # South West / Matiala / Sahupura
+961369  # South West / Bijwasan / Bagdola
+961370  # South West / Bijwasan / Bamnoli
+961371  # South West / Bijwasan / Bharthal
+961372  # South West / Bijwasan / Bijwasan
+961373  # South West / Bijwasan / Dhoolsiras
+961374  # South West / Dwarka / Mirzapur
+961375  # South West / Dwarka / Nasirpur
+961376  # South West / Dwarka / Palam
+961377  # South West / Dwarka / Sagarpur
+961378  # South West / Bijwasan / Mahipalpur
+961379  # South West / Bijwasan / Nangal Dawat
+961380  # South West / Bijwasan / Sahbad Mohd
+961381  # South West / Bijwasan / Toganpur
+961382  # Central North / Shalimar Bagh / Haiderpur
+961383  # North West / Rohini / Badli
+961384  # North West / Nangloi Jat / Kamaruddin Nagar
+961385  # North West / Nangloi Jat / Mangolpur Khurd
+961386  # North West / Rohini / Naharpur
+961387  # North West / Nangloi Jat / Nangloi Saiyed
+961388  # North West / Rohini / Rithala
+961389  # North West / Rohini / Samaypur
+961390  # South / Malviya Nagar / Adhchini
+961391  # South / Malviya Nagar / Chirag Delhi
+961392  # South / Malviya Nagar / Hauz Khas
+961393  # South / Malviya Nagar / Humayunpur
+961394  # South / Malviya Nagar / Jai Sarai
+961395  # South / Malviya Nagar / Jamroodpur
+961396  # South / Malviya Nagar / Kalu Sarai
+961397  # South / Malviya Nagar / Katwaria Saria
+961398  # South / Malviya Nagar / Kharera
+961399  # South / Malviya Nagar / Masjid Moth
+961400  # South / Malviya Nagar / Sarai Sahji
+961401  # South / Malviya Nagar / Sarai Sahji
+961402  # South / Malviya Nagar / Shahpur Jat
+961403  # South / Malviya Nagar / Sheikh Sarai
+961404  # South / Malviya Nagar / Toot Sarai
+961405  # South / Malviya Nagar / Yakut Pur
+961406  # South / Malviya Nagar / Yasuf Sarai
+961407  # South / Deoli / Devli
+961408  # South / Chhatarpur / Khanpur
+961409  # South / Deoli / Khirki
+961410  # South / Deoli / Madangir

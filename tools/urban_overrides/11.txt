@@ -1,0 +1,21 @@
+# Sikkim: Gangtok neighbourhoods + Jorethang / Malli / Namchi bazaars
+# one LGD village code per line; text after # is only a label
+943191  # Gangtok / Gangtok / Gangtok
+943192  # Gangtok / Gangtok / Deorali
+943193  # Gangtok / Gangtok / Upper Sichey
+943194  # Gangtok / Gangtok / Upper Burtuk
+943195  # Gangtok / Gangtok / Upper Tadong
+943196  # Gangtok / Gangtok / Chandmari
+943197  # Gangtok / Gangtok / Sichey
+943198  # Gangtok / Gangtok / Burtuk
+943199  # Gangtok / Gangtok / Tadong
+943200  # Gangtok / Gangtok / Samdur
+943201  # Gangtok / Gangtok / Navey
+943202  # Gangtok / Gangtok / Shotak
+943203  # Gangtok / Gangtok / Penlong
+943204  # Gangtok / Gangtok / Namphong
+943205  # Gangtok / Gangtok / Lingdok
+943206  # Gangtok / Gangtok / Upper Tathangchen
+943214  # Namchi / Jorethang / Jorethang Bazar
+943216  # Namchi / Namchi / Namchi Bazar
+945211  # Namchi / Jorethang / Malli Bazar

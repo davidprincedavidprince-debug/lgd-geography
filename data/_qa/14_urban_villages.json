@@ -1,6 +1,7 @@
 {
  "state": "Manipur",
  "hidden_urban_villages": 120,
+ "hand_picked_overrides": 0,
  "hidden_districts": 0,
  "hidden_subdistricts": 0,
  "category_rows": {

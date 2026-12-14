@@ -1,6 +1,7 @@
 {
  "state": "Haryana",
  "hidden_urban_villages": 545,
+ "hand_picked_overrides": 0,
  "hidden_districts": 0,
  "hidden_subdistricts": 2,
  "category_rows": {

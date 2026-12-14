@@ -1,8 +1,9 @@
 {
  "state": "Delhi",
- "hidden_urban_villages": 0,
- "hidden_districts": 0,
- "hidden_subdistricts": 0,
+ "hidden_urban_villages": 353,
+ "hand_picked_overrides": 353,
+ "hidden_districts": 13,
+ "hidden_subdistricts": 37,
  "category_rows": {
   "Unmapped": 353
  },

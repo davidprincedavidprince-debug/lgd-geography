@@ -1,6 +1,7 @@
 {
  "state": "Sikkim",
- "hidden_urban_villages": 0,
+ "hidden_urban_villages": 19,
+ "hand_picked_overrides": 19,
  "hidden_districts": 0,
  "hidden_subdistricts": 0,
  "category_rows": {

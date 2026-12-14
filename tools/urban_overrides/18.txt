@@ -1,0 +1,240 @@
+# Assam: town / census-town named villages + Guwahati (Dispur, Guwahati sub-districts)
+# one LGD village code per line; text after # is only a label
+280885  # Dhubri / Golakganj Pt / Golokganj (Ct)
+282249  # Goalpara / Balijana / Bhalukdubi (Ct)
+282403  # Goalpara / Matia / Kharijapikon (Ct)
+286508  # Biswanath / Na-Duar / Chatia Rev.Town
+291253  # Dibrugarh / Dibrugarh West / Niz- Mankata (Ct)
+291355  # Dibrugarh / Dibrugarh East / Barbari (Amc Area) (Ct)
+291703  # Dibrugarh / Tengakhat / Duliajan Oil Town (Ct)
+292421  # Dibrugarh / Naharkatiya / Namrup (Ct)
+299381  # Cachar / Silchar / Dudhpatil Pt V (Ct)
+299382  # Cachar / Silchar / Ambicapur Pt VIII (Ct)
+303427  # Kamrup / North Guwahati / Silagrant Town
+946032  # Nagaon / Nagaon / Town Haabor
+946033  # Nagaon / Nagaon / Town Nagaon
+946034  # Nagaon / Nagaon / Town Narttam
+946038  # Sribhumi / Ramkrishna Nagar / RamKrishnanagar Town Kitte Sandakhani
+946039  # Sribhumi / Ramkrishna Nagar / Ramkrishnanagar Town Sandara
+946051  # Sribhumi / Ramkrishna Nagar / Ramakrishnanagar Town Kitte Dhalibil
+947361  # Marigaon / Marigaon / Marigaon Re. Town
+947365  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 1
+947366  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 2
+947367  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 3
+947368  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 4
+947369  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 5
+947370  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 6
+947371  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 7
+947372  # Bongaigaon / Bongaigaon (Pt) / Bongaigaon Town Part 8
+947375  # Bajali / Bajali (Pt) / Pathsala Town 1M Khand
+947376  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 1
+947377  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 11/12
+947378  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 2/4
+947379  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 3/5
+947380  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 6
+947381  # Kamrup Metro / Dispur / Birkuchi
+947382  # Kamrup Metro / Dispur / 1 No. Madgharia
+947384  # Kamrup Metro / Dispur / 2 No. Madgharia
+947389  # Golaghat / Sarupathar / Sarupathar Town
+947390  # Nalbari / Tihu (Pt) / Tihu Town
+947391  # Barpeta / Barnagar (Pt) / Sorbhog Town
+947392  # Nalbari / Nalbari / Nalbari Town Barshilakuti Khanda (Khata Mouja)
+947393  # Nalbari / Nalbari / Nalbari Town
+947397  # Kamrup / North Guwahati / Uttar Guwahati Town
+947399  # Kamrup Metro / Guwahati / Sahar Guwahati 1St
+947400  # Kamrup Metro / Guwahati / Sahar Guwahati 2Nd
+947401  # Kamrup Metro / Guwahati / Sahar Guwahati 3Rd
+947402  # Kamrup Metro / Guwahati / Sahar Guwahati 4Th
+947403  # Kamrup Metro / Guwahati / Sahar Guwahati 5Th
+947404  # Kamrup Metro / Guwahati / Sahar Guwahati 6Th
+947405  # Kamrup Metro / Guwahati / Sahar Guwahati 7Th
+947406  # Kamrup Metro / Guwahati / Sahar Guwahati 8Th
+947408  # Kamrup Metro / Dispur / Sarumataria
+947409  # Kamrup Metro / Dispur / Sarusajai
+947410  # Kamrup Metro / Guwahati / Sahar Ulubari 3Rd
+947411  # Kamrup Metro / Dispur / Sawkuchi
+947412  # Kamrup Metro / Guwahati / Sahar Ulubari 1St
+947413  # Kamrup Metro / Guwahati / Sahar Ulubari 2Nd
+947414  # Kamrup Metro / Guwahati / Sahar Sarania 2Nd
+947415  # Kamrup Metro / Guwahati / Tetelia
+947416  # Kamrup Metro / Guwahati / Sahar Sarania 1St
+947417  # Kamrup Metro / Guwahati / 2 No. Boragaon
+947418  # Kamrup Metro / Guwahati / Bamunimaidam Gaon
+947419  # Kamrup Metro / Dispur / No. 3 Kahilipara
+947421  # Kamrup Metro / Dispur / Noonmati Garden
+947422  # Kamrup Metro / Guwahati / Sahar Kharghuli
+947423  # Kamrup Metro / Dispur / Sahar Rukmini Gaon
+947424  # Kamrup Metro / Dispur / Sahar Fatashil
+947425  # Kamrup Metro / Dispur / Barsajai
+947426  # Kamrup Metro / Guwahati / Ulubari Gaon
+947427  # Kamrup Metro / Dispur / No. 1 Maidam
+947428  # Kamrup Metro / Dispur / No. 1 Japarigog
+947429  # Kamrup Metro / Dispur / No. 2 Basistha
+947431  # Kamrup Metro / Dispur / No. 2 Dispur
+947432  # Kamrup Metro / Dispur / Bagharbori
+947433  # Kamrup Metro / Dispur / Basistha
+947434  # Kamrup Metro / Dispur / Basistha Mandir Gaon
+947435  # Kamrup Metro / Dispur / Betkuchi
+947436  # Kamrup Metro / Dispur / No. 2 Kahilipara
+947437  # Kamrup Metro / Guwahati / Bharalumukh Gaon
+947438  # Kamrup Metro / Dispur / No. 2 Khanapara
+947439  # Kamrup Metro / Dispur / No. 2 Maidam
+947440  # Kamrup Metro / Dispur / No. 2 Japorigog
+947441  # Kamrup Metro / Guwahati / 2 No. Tetelia
+947444  # Kamrup Metro / Dispur / No. 3 Madgharia
+947445  # Kamrup Metro / Guwahati / Chunchali
+947446  # Kamrup Metro / Guwahati / Clearence Garden
+947447  # Kamrup Metro / Dispur / Noonmati Gaon
+947448  # Kamrup Metro / Guwahati / 2 No. Durga Sarobar
+947449  # Kamrup Metro / Dispur / Darandha
+947450  # Kamrup Metro / Dispur / Odalbakra Grant
+947451  # Kamrup Metro / Dispur / Dhalbama
+947453  # Tinsukia / Margherita / Digboi Town Part I
+947454  # Kamrup Metro / Dispur / Dakshin Gaon
+947456  # Kamrup Metro / Guwahati / Pub Baragaon
+947458  # Kamrup Metro / Dispur / Dispur
+947459  # Kamrup Metro / Dispur / Fatashil(S.T)
+947460  # Kamrup Metro / Guwahati / Garpandu Kumarpara
+947461  # Kamrup Metro / Dispur / 1 No. Hengrabari
+947462  # Kamrup / North Guwahati / Ghorajan (Town)
+947464  # Kamrup / North Guwahati / Tilinggaon Town
+947465  # Kamrup Metro / Guwahati / Ramchahill
+947466  # Kamrup Metro / Guwahati / 2 No. Fatashil
+947467  # Kamrup Metro / Guwahati / Sadilapur
+947468  # Kamrup Metro / Guwahati / Gotanagar
+947469  # Kamrup Metro / Dispur / Hengrabari
+947470  # Kamrup Metro / Dispur / Hatigaon
+947471  # Kamrup Metro / Dispur / Gitanagar
+947472  # Kamrup Metro / Dispur / Kahilipara
+947474  # Kamrup Metro / Dispur / Khanapara
+947475  # Kamrup Metro / Dispur / Jyotikuchi
+947476  # Kamrup Metro / Guwahati / Sahar Bharalumukh 2Nd
+947477  # Kamrup Metro / Guwahati / Sahar Bharalumukh 1St
+947478  # Kamrup Metro / Dispur / Sahar Barmataria
+947479  # Kamrup Metro / Guwahati / Sahar Bamunimaidam
+947480  # Kamrup Metro / Guwahati / Pachim Baragaon
+947481  # Kamrup Metro / Dispur / Odalbakra
+947482  # Kamrup Metro / Dispur / Notbama
+947483  # Kamrup Metro / Guwahati / Noonmati Gaon
+947484  # Kamrup Metro / Dispur / Narakasur
+947485  # Kamrup Metro / Guwahati / Maligaon
+947486  # Kamrup Metro / Dispur / Jatia
+947488  # Kamrup Metro / Dispur / 2 No. Bagharbori (Bagharbori Nanke)
+947489  # Kamrup Metro / Guwahati / 2 No. Pachim Baragaon
+947490  # Kamrup Metro / Dispur / Barshapara
+947491  # Kamrup Metro / Dispur / Bhogar Gaon
+947492  # Tinsukia / Margherita / Digboi Town Part II
+947493  # Kamrup Metro / Guwahati / Pachim Jalukbari
+947494  # Kamrup Metro / Dispur / Satgaon
+947498  # Barpeta / Barpeta / Joti Town
+947500  # Barpeta / Barpeta / Metuwakuchi Town
+947501  # Barpeta / Barpeta / Howly Town
+947503  # Kamrup Metro / Dispur / Zanashimalu Gaon
+947515  # Tinsukia / Tinsukia / Makum Junction Town
+947516  # Tinsukia / Margherita / Margherita Town
+947522  # Tinsukia / Tinsukia / Tinsukia Town 1 No. Khanda (Sheet No. 1 2 3 4)
+947523  # Golaghat / Dergaon / Dergaon Town
+947525  # Golaghat / Bokakhat / Bokakhat Town
+947534  # Golaghat / Golaghat / Golaghat Town
+947535  # Kamrup Metro / Guwahati / Kachari Garigaon
+947536  # Kamrup Metro / Guwahati / Uttar Jalukbari
+947538  # Kamrup Metro / Guwahati / Dakhin Jalukbari
+947540  # Kamrup Metro / Guwahati / Dehan Garigaon
+947541  # Kamrup Metro / Guwahati / Maj Jalukbari
+947543  # Tinsukia / Tinsukia / Tinsukia Town 1 No. Khanda (Sheet No. 5 6 7 10 11 12)
+947544  # Tinsukia / Tinsukia / Tinsukia Town 1 No. Khanda (Sheet No. 8 9 13 14)
+947545  # Tinsukia / Tinsukia / Tinsukia Town 2 No. Khanda (Kha) (18)
+947546  # Tinsukia / Tinsukia / Tinsukia Town 2 No. Khanda (Kha) (Sheet No. 17)
+947547  # Tinsukia / Tinsukia / Tinsukia Town 3 No. Khanda (Sheet No. 19 20 21 22 23)
+947548  # Tinsukia / Tinsukia / Tinsukia Town 4 No. Khanda 28
+947549  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 7
+947550  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 8
+947552  # Kamrup Metro / Dispur / Kalita Kuchi
+947554  # Tinsukia / Tinsukia / Makum Junction Town 7 No. Khanda
+947555  # Bongaigaon / Srijangram / Abhayapuri Town Sheet No 9/10
+947556  # Golaghat / Sarupathar / Barpathar Matikhola Town
+947576  # Charaideo / Sonari / Sonari Town
+947580  # Kamrup Metro / Guwahati / Ramchahil 1St Part (Sahar Ramchahil)
+947591  # Kamrup / Rangia / Rangia Town
+947614  # Darrang / Mangaldoi (Pt) / Mangaldai Town (Ward Nang 1 2 3 4 6 7)
+947638  # Darrang / Dalgaon (Pt) / Kharupetia Town
+947640  # Darrang / Mangaldoi (Pt) / Mangaldai Barddhita Town
+947690  # Goalpara / Lakhipur / Nidanpur Extension Town
+947709  # Kamrup Metro / Guwahati / Durga Sarobar
+947733  # Goalpara / Lakhipur / Lakhipur Town
+947751  # Charaideo / Mahmora / Moran Town
+947797  # Dibrugarh / Chabua / Chabua Town
+947812  # Jorhat / Mariani / Mariani Town
+947830  # Tinsukia / Doom Dooma / Doomdooma Town
+947836  # Tinsukia / Doom Dooma / Makum Junction Town
+947855  # Kamrup / Palasbari / Palashbari Town 1M
+947858  # Kamrup / Palasbari / Palashbari Town 2
+947908  # Tinsukia / Sadiya / Chapakhowa Town
+947965  # Sonitpur / Dhekiajuli (Pt) / Dhekiajuli Town 3 Khanda
+947992  # Kamrup / Palasbari / Sadilapur (Palashbari Townbhukta)
+947993  # Kamrup / Palasbari / Kokjhar (Palashbari Townbhukta)
+948000  # Kamrup / Palasbari / Hudumpur (Palashbari Townbhukta)
+948007  # Hojai / Doboka / Dabaka Re Town
+948009  # Hojai / Hojai / Hojai Town 1No
+948013  # Hojai / Hojai / Hojai Town 2No
+948019  # Hojai / Hojai / Hojai Town 3No
+948045  # Tinsukia / Margherita / Lidu Town
+948047  # Hojai / Lanka / Lumding Town
+948056  # Hojai / Lanka / Lanka Town
+948117  # Jorhat / Titabor / Titabar Town
+949842  # Sivasagar / Sibsagar / Sivasagar Town Part 7
+950744  # Tinsukia / Tinsukia / T.S.K Town 2M Khanda(K) (Rongagora)
+950943  # Sivasagar / Amguri / Amguri Town
+950946  # Sivasagar / Nazira / Simaluguri Town
+950948  # Sivasagar / Sibsagar / Sivasagar Town Part 10
+950949  # Sivasagar / Sibsagar / Sivasagar Town Part 11
+950952  # Sivasagar / Sibsagar / Sivasagar Town Part 14
+950953  # Sivasagar / Sibsagar / Sivasagar Town Part 15
+950954  # Sivasagar / Sibsagar / Sivasagar Town Part 16
+950955  # Sivasagar / Sibsagar / Sivasagar Town Part 17
+950956  # Sivasagar / Sibsagar / Sivasagar Town Part 18
+950957  # Sivasagar / Sibsagar / Sivasagar Town Part 19
+950958  # Sivasagar / Sibsagar / Sivasagar Town Part 2
+950961  # Sivasagar / Sibsagar / Sivasagar Town Part 22
+950962  # Sivasagar / Sibsagar / Sivasagar Town Part 3
+950963  # Sivasagar / Sibsagar / Sivasagar Town Part 4
+950964  # Sivasagar / Sibsagar / Sivasagar Town Part 5
+950966  # Tinsukia / Tinsukia / Tinsukia Town 1M Khanda(2)
+950967  # Tinsukia / Tinsukia / Tinsukia Town 2Nd Khanda(K)
+950969  # Sivasagar / Sibsagar / Sivasagar Town Part 9
+950970  # Sivasagar / Nazira / Nazira Town
+950971  # Sivasagar / Sibsagar / Sivasagar Town Part 1
+950972  # Sivasagar / Sibsagar / Sivasagar Town Part 12
+950973  # Sivasagar / Sibsagar / Sivasagar Town Part 13
+950974  # Sivasagar / Sibsagar / Sivasagar Town Part 8
+950975  # Sivasagar / Sibsagar / Sivasagar Town Part 20
+950976  # Sivasagar / Sibsagar / Sivasagar Town Part 21
+950977  # Sivasagar / Sibsagar / Sivasagar Town Part 6
+951623  # Bajali / Bajali (Pt) / Pathsala Town 2 Khand
+951673  # Jorhat / Titabor / Titabor Town
+956770  # Barpeta / Barpeta / Barpeta Town Block 5
+956776  # Barpeta / Barpeta / Barpeta Town Block 1
+956778  # Barpeta / Barpeta / Barpeta Town Block 2
+956781  # Barpeta / Barpeta / Ganakkuchi Town
+956783  # Barpeta / Barpeta / Barpeta Town Block 3
+956784  # Barpeta / Barpeta / Barpeta Town Block 4
+956785  # Barpeta / Barpeta / Barpeta Town Block 6
+957789  # Barpeta / Sarthebari / Sarthebari Town 2 No Ward
+957790  # Barpeta / Sarthebari / Sarthebari Town 3 No Ward
+957791  # Barpeta / Sarthebari / Sarthebari Town 4 No Ward
+957792  # Barpeta / Sarthebari / Sarthebari Town Bhukta Barshala Bilar Pathar Gaon
+957793  # Barpeta / Sarthebari / Sarthebari Town Bhukta Karakuchi Gaon
+957794  # Barpeta / Sarthebari / Sarthebari Town Bhukta Khudra Gomura Gaon
+957795  # Barpeta / Sarthebari / Sarthebari Town Bhukta Namshala Gaon
+957801  # Barpeta / Barpeta / Sonkuchi Town
+957803  # Barpeta / Barpeta / Sundaridiya Town
+959830  # Barpeta / Barpeta / Budarurtup Town
+962182  # Udalguri / Harisinga / Tangla Town
+962285  # Chirang / Sidli / Basugaon Town Pt-II
+962290  # Udalguri / Udalguri / Udalguri Town
+962291  # Udalguri / Udalguri / Udalguri Town
+962300  # Kokrajhar / Gossaigaon / Gossaigaon Town
+962302  # Kokrajhar / Kokrajhar / Kokrajhar Town
+962421  # Chirang / Sidli / Basugaon Town Pt-I
+962422  # Chirang / Sidli / Basugaon Town Pt-III
+962427  # Chirang / Bijni / Bijni Town

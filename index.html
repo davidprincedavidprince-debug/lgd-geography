@@ -199,7 +199,18 @@ async function buildItems(j){
   const kids = new Array(parents.length).fill(null).map(() => []);
   const errs = [];
   await pool(parents, 8, async (p, k) => {
-    try { kids[k] = (await load(childFile(j, p))).map(e => mkItem(p, e)); }
+    try {
+      let list = await load(childFile(j, p));
+      if (mode === 'rural' && (j === 1 || j === 2)){          // drop districts / sub-districts left with only city villages
+        const ha = await load(p.path[0] + '/hidden_areas.json').catch(() => null);
+        if (ha){ const hid = new Set((j === 1 ? ha.d : ha.s).map(String)); list = list.filter(e => !hid.has(String(e.c))); }
+      }
+      if (mode === 'rural' && j === 3){                     // villages LGD maps to a city/town body are picked as urban wards instead
+        const urb = await load(p.path[0] + '/urban_villages.json').catch(() => []);
+        if (urb.length){ const hid = new Set(urb); list = list.filter(e => !hid.has(String(e.c))); }
+      }
+      kids[k] = list.map(e => mkItem(p, e));
+    }
     catch (e) { errs.push(e.message); }
   });
   if (errs.length) toast('Could not load: ' + errs[0] + (errs.length > 1 ? ' (+' + (errs.length - 1) + ' more)' : ''), false);
@@ -336,8 +347,8 @@ function renderTable(){
   const tb = document.querySelector('#tbl tbody');
   tb.innerHTML = rows.slice(0, tableLimit).map((r, i) =>
     `<tr class="${r.zone ? '' : 'un'}"><td>${i + 1}</td>` +
-    `<td><select class="zsel ${r.zone || 'none'}" data-key="${esc(r.key)}" aria-label="Impact zone">` +
-      `<option value="" hidden${r.zone ? '' : ' selected'}>Select zone</option>` +
+    `<td><select class="zsel ${r.zone || 'none'}" data-key="${esc(r.key)}" aria-label="DIZ or IIZ">` +
+      `<option value="" hidden${r.zone ? '' : ' selected'}>Select</option>` +
       `<option value="DIZ"${r.zone === 'DIZ' ? ' selected' : ''}>DIZ</option><option value="IIZ"${r.zone === 'IIZ' ? ' selected' : ''}>IIZ</option></select></td>` +
     `<td><span class="tag ${r.mode}">${r.mode === 'rural' ? 'Rural' : 'Urban'}</span></td>` +
     r.labels.map((n, k) => `<td>${esc(n)}${r.codes[k] ? ' <small>(' + esc(r.codes[k]) + ')</small>' : ''}</td>`).join('') +
@@ -355,7 +366,7 @@ function renderTable(){
 function tableCounts(){                       // tagged / untagged counters, shortcut bar and Save button state
   const un = rows.filter(r => !r.zone).length, tagged = rows.length - un;
   el('tbar').style.display = '';
-  el('tzcount').innerHTML = '<b>' + tagged + '</b> tagged · <b style="color:' + (un ? 'var(--bad)' : 'var(--ok)') + '">' + un + '</b> need a zone';
+  el('tzcount').innerHTML = '<b>' + tagged + '</b> tagged · <b style="color:' + (un ? 'var(--bad)' : 'var(--ok)') + '">' + un + '</b> need DIZ/IIZ';
   el('bSave').disabled = rows.length === 0 || un > 0;
   el('bSave').title = un ? 'Select DIZ or IIZ for every row to enable Save' : '';
 }
@@ -367,7 +378,7 @@ function saveCsv(){
   if (!rows.length){ tmsg('Nothing to save yet.', false); return; }
   const un = rows.filter(r => !r.zone);
   if (un.length){
-    tmsg(un.length + ' of ' + rows.length + ' rows still need DIZ or IIZ. Choose a zone for every row, then save.', false);
+    tmsg(un.length + ' of ' + rows.length + ' rows still need DIZ or IIZ. Select DIZ or IIZ for every row, then save.', false);
     const i = rows.indexOf(un[0]);
     if (i < tableLimit){
       const tr = document.querySelectorAll('#tbl tbody tr')[i];
@@ -377,7 +388,7 @@ function saveCsv(){
   }
   const cell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const head = ['S.No', 'Sector', 'State/UT', 'State code', 'District', 'District code', 'Sub-district / ULB', 'Sub-district / ULB code',
-                'Village / Ward', 'Village / Ward code', 'Impact zone'];
+                'Village / Ward', 'Village / Ward code', 'DIZ/IIZ'];
   const lines = [head.map(cell).join(',')];
   rows.forEach((r, i) => lines.push([i + 1, r.mode === 'rural' ? 'Rural' : 'Urban',
     r.labels[0], r.codes[0], r.labels[1], r.codes[1], r.labels[2], r.codes[2], r.labels[3], r.codes[3], r.zone].map(cell).join(',')));

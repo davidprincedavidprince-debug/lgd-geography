@@ -1,0 +1,17 @@
+{
+ "state": "Sikkim",
+ "hidden_urban_villages": 0,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 448,
+  "Unmapped": 35,
+  "Both": 4
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Rangpo (943211) in Pakyong",
+  "Rangpo (943211) in Rangpo (Np)",
+  "Rangpo Forest Block (261327) in Pakyong",
+  "Rangpo Forest Block (261327) in Rangpo (Np)"
+ ]
+}

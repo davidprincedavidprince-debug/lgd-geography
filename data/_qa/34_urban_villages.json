@@ -1,0 +1,11 @@
+{
+ "state": "Puducherry",
+ "hidden_urban_villages": 33,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 3,
+ "category_rows": {
+  "Urban": 33,
+  "Rural": 96
+ },
+ "both_rural_and_urban_kept_visible": []
+}

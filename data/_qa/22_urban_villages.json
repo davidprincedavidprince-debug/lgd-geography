@@ -1,0 +1,23 @@
+{
+ "state": "Chhattisgarh",
+ "hidden_urban_villages": 570,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 1,
+ "category_rows": {
+  "Rural": 20048,
+  "Urban": 570,
+  "Unmapped": 23,
+  "Both": 9
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Bade Bacheli (931264) in Bade Bacheli",
+  "Bamhnidih (436865) in Bamhanidih",
+  "Barela (438336) in Barela",
+  "Indori (439126) in Indouri",
+  "Jarhagaon (438325) in Jarhagaon",
+  "Karelibadi (446937) in Badekareli",
+  "Khatti (446938) in Badekareli",
+  "Nariyara (436621) in Nariyara",
+  "Pamgarh (437028) in Pamgarh"
+ ]
+}

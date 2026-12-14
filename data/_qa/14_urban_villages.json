@@ -1,0 +1,12 @@
+{
+ "state": "Manipur",
+ "hidden_urban_villages": 120,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Urban": 121,
+  "Rural": 3699,
+  "Unmapped": 31
+ },
+ "both_rural_and_urban_kept_visible": []
+}

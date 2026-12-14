@@ -1,0 +1,32 @@
+{
+ "state": "Tamil Nadu",
+ "hidden_urban_villages": 1518,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 17,
+ "category_rows": {
+  "Urban": 1533,
+  "Rural": 16867,
+  "Unmapped": 279,
+  "Both": 18
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Achukattu (932961) in Kancheepuram",
+  "Ilankudi (640038) in Karaikudi",
+  "Kangayampalayam (931873) in Chinnakkampalayam",
+  "Kelagudalur West (932569) in Gudalur",
+  "Managirisuganendal (640088) in Karaikudi",
+  "Marurpatti (634636) in Namakkal",
+  "Mazhiladi (933633) in Thirukarungudi",
+  "Melavasal (Municipal) (932360) in Mannargudi",
+  "Mudumalai (635085) in Gudalur",
+  "Netteri (933133) in Kancheepuram",
+  "Reddipatti (634657) in Namakkal",
+  "Seiluvampatti (634633) in Namakkal",
+  "Sivanadiyaarkulam (933721) in Tirunelveli",
+  "Srimadurai (635086) in Gudalur",
+  "Thengamputhoor (Part) (643179) in Nagercoil",
+  "Thengamputhoor (Part) (643179) in Puthalam",
+  "Thiruthuraipoondi (932302) in Thiruthuraipoondi",
+  "Veesanam (634647) in Namakkal"
+ ]
+}

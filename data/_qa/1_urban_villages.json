@@ -1,0 +1,15 @@
+{
+ "state": "Jammu And Kashmir",
+ "hidden_urban_villages": 297,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 1,
+ "category_rows": {
+  "Rural": 6496,
+  "Urban": 297,
+  "Unmapped": 119,
+  "Both": 1
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Doda (4147) in Municipal Council Doda"
+ ]
+}

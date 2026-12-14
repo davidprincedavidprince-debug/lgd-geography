@@ -1,0 +1,11 @@
+{
+ "state": "Arunachal Pradesh",
+ "hidden_urban_villages": 0,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 5402,
+  "Unmapped": 89
+ },
+ "both_rural_and_urban_kept_visible": []
+}

@@ -1,0 +1,24 @@
+{
+ "state": "Jharkhand",
+ "hidden_urban_villages": 172,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 32517,
+  "Urban": 172,
+  "Both": 10,
+  "Unmapped": 38
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Andudih (352050) in Giridih Municipal Corporation",
+  "Bishunpur (352063) in Giridih Municipal Corporation",
+  "Charkipahari (353568) in Deoghar",
+  "Jaridih Pachamba (352064) in Giridih Municipal Corporation",
+  "Kalyandih (352066) in Giridih Municipal Corporation",
+  "Mahuara (356636) in Mahagama Municipal Corporation",
+  "Mahuara Ghat (356635) in Mahagama Municipal Corporation",
+  "Ranidih (352032) in Giridih Municipal Corporation",
+  "Ranidih (352223) in Giridih Municipal Corporation",
+  "Tati (906781) in Ranchi"
+ ]
+}

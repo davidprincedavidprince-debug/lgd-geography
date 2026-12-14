@@ -1,0 +1,14 @@
+{
+ "state": "Ladakh",
+ "hidden_urban_villages": 0,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 243,
+  "Both": 1,
+  "Unmapped": 4
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Choglamsar (Ct) (910) in Leh"
+ ]
+}

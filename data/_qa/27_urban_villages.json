@@ -1,0 +1,35 @@
+{
+ "state": "Maharashtra",
+ "hidden_urban_villages": 1512,
+ "hidden_districts": 1,
+ "hidden_subdistricts": 6,
+ "category_rows": {
+  "Rural": 43116,
+  "Urban": 1512,
+  "Both": 21,
+  "Unmapped": 281
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Akluj (562512) in Akluj",
+  "Bamhani (540564) in Chimur",
+  "Bhingar (944262) in Ahmadnagar",
+  "Burhannagar (913036) in Ahmadnagar",
+  "Dare Bk. (563807) in Satara",
+  "Deola (549965) in Deola",
+  "Deoni Bk. (560922) in Deoni (Bk)",
+  "Hal Bk (944308) in Khopoli",
+  "Jamsande (566312) in Devgad-Jamsande",
+  "Kaij (912929) in Kaij",
+  "Kajgaon 2 (959776) in Bhadgaon",
+  "Kodade (526131) in Sindhakeda",
+  "Kudal (566839) in Kudal",
+  "Murum (Rural) (561757) in Murum",
+  "Patoda (558953) in Patoda.",
+  "Pimparkhede (527842) in Chalisgaon",
+  "Sakur (557449) in Sangamner",
+  "Shegaon Bhag 1 (528432) in Shegaon",
+  "Shirur Anantpal (560562) in Shirur-Anantpal",
+  "Tarodi(Kh) (535784) in Bidgaon Tarodi Khurd Pandhurna",
+  "Vairag (562124) in Vairag"
+ ]
+}

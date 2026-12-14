@@ -1,0 +1,33 @@
+{
+ "state": "Andhra Pradesh",
+ "hidden_urban_villages": 69,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 1,
+ "category_rows": {
+  "Rural": 17254,
+  "Unmapped": 615,
+  "Both": 19,
+  "Urban": 69
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Bommuru (Og) (587401) in Rajahmundry",
+  "Chintalapudi (590370) in Ponnuru",
+  "Dandamudi (590361) in Ponnuru",
+  "Dowleswaram (Ct) (587400) in Rajahmundry",
+  "Hukumpeta (Ct) (587399) in Rajahmundry",
+  "Ippatam (589978) in Mangalagiri Tadepalli",
+  "Kallepalle (581549) in Srikakulam",
+  "Katheru (Ct) (587397) in Rajahmundry",
+  "Kondamudi (590367) in Ponnuru",
+  "Mofusbandar (581550) in Srikakulam",
+  "Morampudi (Ct) (587398) in Rajahmundry",
+  "Palacharla (587412) in Rajahmundry",
+  "Pamidi (594864) in Pamidi",
+  "Pidimgoyyi (912435) in Rajahmundry",
+  "Rajavolu (587396) in Rajahmundry",
+  "Satelite City (912434) in Rajahmundry",
+  "Torredu (587394) in Rajahmundry",
+  "Upparapalem (590366) in Ponnuru",
+  "Vaddemukkala (590369) in Ponnuru"
+ ]
+}

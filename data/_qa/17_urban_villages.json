@@ -1,0 +1,15 @@
+{
+ "state": "Meghalaya",
+ "hidden_urban_villages": 0,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 7006,
+  "Unmapped": 192,
+  "Both": 2
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Khliehriat East (279405) in Khliehriat",
+  "Sohkhyllam (277385) in Mawkyrwat"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "state": "Uttarakhand",
+ "hidden_urban_villages": 843,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 15986,
+  "Urban": 845,
+  "Both": 9,
+  "Unmapped": 506
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Baghan (52418) in Almora",
+  "Baghan (52418) in Ranikhet Chiliyanaula",
+  "Bandawali (45175) in Dehradun",
+  "Dhanaula (45174) in Dehradun",
+  "Ganiyala (41172) in Karnaprayag",
+  "Mathana (900545) in Karnaprayag",
+  "Sanra (51629) in Almora",
+  "Syautara (51636) in Almora",
+  "Tani (51724) in Almora"
+ ]
+}

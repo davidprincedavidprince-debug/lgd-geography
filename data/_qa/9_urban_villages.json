@@ -1,0 +1,15 @@
+{
+ "state": "Uttar Pradesh",
+ "hidden_urban_villages": 5101,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 103831,
+  "Urban": 5101,
+  "Unmapped": 1362,
+  "Both": 1
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Kothila Khas (178684) in Bhanpur Kaswa"
+ ]
+}

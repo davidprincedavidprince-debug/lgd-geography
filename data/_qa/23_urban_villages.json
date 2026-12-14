@@ -1,0 +1,12 @@
+{
+ "state": "Madhya Pradesh",
+ "hidden_urban_villages": 2035,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 6,
+ "category_rows": {
+  "Rural": 55427,
+  "Urban": 2035,
+  "Unmapped": 40
+ },
+ "both_rural_and_urban_kept_visible": []
+}

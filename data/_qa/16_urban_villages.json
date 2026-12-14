@@ -1,0 +1,39 @@
+{
+ "state": "Tripura",
+ "hidden_urban_villages": 41,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 829,
+  "Unmapped": 3,
+  "Urban": 41,
+  "Both": 25
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Aralia (272109) in Sonamura Nagar Panchayat",
+  "Bankimnagar (272016) in Jirania Nagar Panchayat",
+  "Bishalgarh (272056) in Bishalgarh Municipal Council",
+  "Budhjangnagar (271860) in Mohanpur Municipal Council",
+  "Chandigarh (272126) in Melaghar Municipal Council",
+  "Dolbari (272416) in Sabroom Nagar Panchayat",
+  "Dukli (272025) in Agartala Municipal Corporation",
+  "Kanchanpur (272496) in Ambassa Municipal Council",
+  "Krishnapur (271954) in Teliamura Municipal Council",
+  "Kunjaban (271858) in Agartala Municipal Corporation",
+  "Madhupur (922858) in Agartala Municipal Corporation",
+  "Majlishpur (272002) in Ranirbazar Municipal Council",
+  "Melaghar (272113) in Melaghar Municipal Council",
+  "Mohanpur (271849) in Mohanpur Municipal Council",
+  "Nabadwipchandranagar (272110) in Sonamura Nagar Panchayat",
+  "Panisagar (272656) in Panisagar Nagar Panchayat",
+  "Paschim Jalefa (272417) in Sabroom Nagar Panchayat",
+  "Purba Barjulai (272003) in Jirania Nagar Panchayat",
+  "Purba Jalefa (272418) in Sabroom Nagar Panchayat",
+  "Rudijala (272114) in Melaghar Municipal Council",
+  "Sharasima (272286) in Belonia Municipal Council",
+  "Sonamura (922872) in Sonamura Nagar Panchayat",
+  "Taranagar (271863) in Mohanpur Municipal Council",
+  "Teliamura (271966) in Teliamura Municipal Council",
+  "Tulabagan (271861) in Mohanpur Municipal Council"
+ ]
+}

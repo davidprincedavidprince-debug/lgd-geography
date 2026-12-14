@@ -1,0 +1,20 @@
+{
+ "state": "West Bengal",
+ "hidden_urban_villages": 60,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 40728,
+  "Urban": 60,
+  "Unmapped": 211,
+  "Both": 6
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Bagjan (307542) in Maynaguri",
+  "Dakshin Khagrabari (Ct) (307594) in Maynaguri",
+  "Madhya Khagrabari (307554) in Maynaguri",
+  "Mainaguri (Ct) (307593) in Maynaguri",
+  "Uttar Madhabdanga (307555) in Maynaguri",
+  "Uttar Mauamari (307543) in Maynaguri"
+ ]
+}

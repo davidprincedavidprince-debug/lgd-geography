@@ -1,0 +1,31 @@
+{
+ "state": "Assam",
+ "hidden_urban_villages": 21,
+ "hidden_districts": 0,
+ "hidden_subdistricts": 0,
+ "category_rows": {
+  "Rural": 26319,
+  "Unmapped": 3166,
+  "Urban": 21,
+  "Both": 17
+ },
+ "both_rural_and_urban_kept_visible": [
+  "Barahi Grant (293016) in Moran Town",
+  "Bhuktabari (304873) in Sipajhar Mb",
+  "Chapaguri Pt I (302043) in Kajalgaon Tc",
+  "Chapaguri Pt II (302044) in Kajalgaon Tc",
+  "Dakhin Chuburi (304926) in Sipajhar Mb",
+  "Janaki F.V (293176) in Moran Town",
+  "Madhav Barhampur (286402) in Jamugurihat Mb",
+  "Maroi (304877) in Sipajhar Mb",
+  "Naganadi F.V (293175) in Moran Town",
+  "Naphuk Grant (293013) in Moran Town",
+  "No.1 Gowala Pothar (293007) in Moran Town",
+  "No.2 Gowala Pothar (293009) in Moran Town",
+  "No.3 Gowala Pothar (293006) in Moran Town",
+  "No.4 Gowala Pothar (293011) in Moran Town",
+  "Pachim Chuba (304940) in Sipajhar Mb",
+  "Singlo F.V (293174) in Moran Town",
+  "Tangia F.V (293173) in Moran Town"
+ ]
+}
